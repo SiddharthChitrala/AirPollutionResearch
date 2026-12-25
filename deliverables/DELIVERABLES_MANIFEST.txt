@@ -1,0 +1,23 @@
+Complete project deliverables
+Project: D:\Projects\AirPollutionResearch
+
+Primary monolithic notebook:
+- AirPollutionResearch_complete_notebook.ipynb
+- AirPollutionResearch_complete_notebook.executed.ipynb
+- The executed notebook was run successfully with the project .venv kernel (0 cell errors).
+
+Consolidated manuscript:
+- AirPollutionResearch_consolidated.md
+- AirPollutionResearch_research_manuscript.tex
+
+Complete archive:
+- AirPollutionResearch_complete_deliverables.zip (at project root)
+
+Ordered folders:
+- manuscript_drafts/: ordered source Markdown drafts
+- tables/: ordered publication/current tables
+- figures/: ordered publication/diagnostic figures
+
+The notebook reproduces core analyses from retained project files.
+The folder copies preserve original files and do not delete source outputs.
+LaTeX compilation was not verified because pdflatex is not available in the environment.
