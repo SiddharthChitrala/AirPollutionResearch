@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,makecell,float,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\renewcommand{\pm}{PM\textsubscript{2.5}}
+\title{\bfseries Ambient fine particulate matter and life expectancy across 200 countries and economies in 2019: a cross-sectional ecological study}
+\author{Sai Siddharth Kumar Chitrala}
+\date{}
+\hypersetup{pdfauthor={Sai Siddharth Kumar Chitrala}}
+\begin{document}
+\maketitle
+
+\section*{Abstract}
+\textbf{Objectives} To describe the association between ambient fine particulate matter (\pm) and life expectancy at birth across countries and economies, and how it changes with adjustment for national income and other indicators.
+
+\textbf{Design} Cross-sectional ecological study.
+
+\textbf{Setting} 200 World Bank country and economy records, 2019.
+
+\textbf{Outcome measure} Life expectancy at birth (years).
+
+\textbf{Results} Across 189 economies with complete data, each 1~$\mu$g/m\textsuperscript{3} higher \pm{} was associated with a difference in life expectancy of -0.1398 (-0.2663 to -0.0133) years without adjustment ($p$=0.030). The estimate was 0.0201 (-0.0260 to 0.0662) after adjustment for log gross domestic product (GDP) per capita and 0.0093 (-0.0440 to 0.0626) after further adjustment for health expenditure and urban population. Excluding high-influence observations changed the fully adjusted estimate to 0.0398 (0.0007 to 0.0790; $p$=0.046; N=181).
+
+\textbf{Conclusions} The negative unadjusted association was not present after adjustment for income. The adjusted estimate was imprecise and sensitive to influential observations. These results neither show a causal effect nor show that \pm{} is harmless.
+
+\medskip\noindent\textbf{Keywords:} air pollution; particulate matter; life expectancy; gross domestic product; ecological study; cross-sectional study
+
+\section*{Strengths and limitations of this study}
+\begin{itemize}
+\item The analysis covers 200 country and economy records using public indicators.
+\item All three regression models use the same 189 observations, with heteroscedasticity-robust standard errors.
+\item The ecological, single-year design cannot support individual-level or causal conclusions.
+\item Important confounders, including smoking and age structure, were not included.
+\item Residuals were strongly non-normal and spatial dependence was not modelled.
+\end{itemize}
+
+\section{Background}
+Fine particulate matter is a major environmental health concern, and the World Health Organization recommends an annual mean \pm{} concentration of no more than 5~$\mu$g/m\textsuperscript{3}~\citep{who2021}.
+
+Life expectancy at birth summarises the mortality conditions of a population in a single number. It is widely available, which makes it a convenient outcome for comparing countries, although it reflects many influences besides the environment.
+
+\subsection{Previous research}
+Studies within the United States linked changes or differences in \pm{} to life expectancy. Across county units, reductions in \pm{} between about 1980 and 2000 were accompanied by gains in life expectancy~\citep{pope2009}, and a later spatiotemporal analysis estimated national and county losses attributable to particulate pollution~\citep{bennett2019}. Globally, life-table methods applied to Global Burden of Disease data suggested that ambient \pm{} reduced average life expectancy at birth by about one year in 2016~\citep{apte2018}.
+
+Regression studies across countries differ in design and findings. A panel study of 43 sub-Saharan African countries (1995--2010) focused on \pm{} from household combustion, which was negatively associated with life expectancy~\citep{aboubacar2018}. A cross-country analysis of 111 countries (2010--2015) also reported a negative association after adjustment for several national characteristics~\citep{kelly2017}. Panel work in the BRICS economies has examined pollution alongside health spending and economic growth~\citep{ridwan2026}.
+
+National income is strongly related to life expectancy in international cross-sections~\citep{preston1975}. Associations between group averages are also open to ecological bias and confounding that limit causal inference~\citep{morgenstern1995}.
+
+\subsection{Problem statement}
+Countries differ in income as well as in air pollution, and both may be related to life expectancy. A simple comparison of pollution and life expectancy can therefore be misleading. It is useful to know how much of the observed association remains when economies are compared after allowing for differences in income and other national indicators.
+
+\subsection{Objectives}
+This study aimed to (1) describe the cross-sectional association between ambient \pm{} and life expectancy in 2019; (2) examine how the estimate changes after adjustment for GDP per capita, health expenditure and urban population; and (3) assess its sensitivity to influential observations.
+
+\section{Methods}
+\subsection{Study design and data}
+This was a cross-sectional ecological study in which the unit of analysis was the World Bank country or economy record. Data came from the World Development Indicators~\citep{wdi}: \pm{} population-weighted mean annual exposure (EN.ATM.PM25.MC.M3), life expectancy at birth (SP.DYN.LE00.IN), GDP per capita in current US\$ (NY.GDP.PCAP.CD), current health expenditure as a percentage of GDP (SH.XPD.CHEX.GD.ZS) and urban population as a percentage of the total (SP.URB.TOTL.IN.ZS). The \pm{} estimates originate from the Global Burden of Disease Study 2023~\citep{gbd2023}. The year 2019 was chosen as a pre-COVID-19 reference year; it is the observation year, not the publication or download year of the data.
+
+\subsection{Variables}
+The outcome was life expectancy at birth and the exposure was \pm{}. Three covariates were used:
+\begin{itemize}
+\item \textbf{GDP per capita}, as a measure of economic development. It was log-transformed because it is strongly skewed and each additional dollar is expected to matter less at higher incomes.
+\item \textbf{Health expenditure}, as a broad indicator of resources devoted to health care.
+\item \textbf{Urban population}, because urbanisation may be related both to pollution and to access to services.
+\end{itemize}
+These covariates are not a complete set of confounders.
+
+\subsection{Sample and missing data}
+The core sample comprised 200 records with both \pm{} and life expectancy. The regression sample comprised the 189 records that also had GDP per capita, health expenditure and urban population. No values were imputed. The excluded records were: American Samoa, Bermuda, Eritrea, Greenland, Guam, Korea, Dem. People's Rep., Northern Mariana Islands, Puerto Rico (US), South Sudan, Virgin Islands (U.S.), Yemen, Rep.. Secondary school enrolment (SE.SEC.ENRR) was available for only 138 records and was left out of the models.
+
+\subsection{Statistical analysis}
+Descriptive statistics and Pearson and Spearman correlations were calculated. Three ordinary least squares models were fitted:
+\begin{align}
+LE_i &= \beta_0 + \beta_1 P_i + \varepsilon_i \label{eq:m1}\\
+LE_i &= \beta_0 + \beta_1 P_i + \beta_2 \ln G_i + \varepsilon_i \label{eq:m2}\\
+LE_i &= \beta_0 + \beta_1 P_i + \beta_2 \ln G_i + \beta_3 H_i + \beta_4 U_i + \varepsilon_i \label{eq:m3}
+\end{align}
+where $LE_i$ is life expectancy, $P_i$ \pm{} exposure, $G_i$ GDP per capita, $H_i$ health expenditure and $U_i$ urban population for economy $i$. Inference used HC3 robust standard errors~\citep{mackinnon1985} and 95\% confidence intervals (CI). Diagnostics included the Breusch--Pagan, Ramsey RESET and Jarque--Bera tests, variance inflation factors (VIF), Cook's distance and leverage. Influential observations were excluded only in sensitivity analyses.
+
+The models were built in steps so that the change in the \pm{} coefficient could be followed as covariates were added. All used the same observations, so differences between them do not come from changes in the sample. The original analysis was run in Python 3.15.3 with pandas 3.1.2 and statsmodels 0.15.0.
+
+\section{Results}
+\subsection{Sample characteristics}
+Across all 200 records, mean \pm{} exposure was 21.78~$\mu$g/m\textsuperscript{3} (median 18.18, range 1.85 to 99.86), and 190 records exceeded 5~$\mu$g/m\textsuperscript{3}. Table~\ref{tab:desc} describes the regression sample.
+
+\begin{table}[H]\centering\small
+\caption{Descriptive statistics for the regression sample (N=189).}\label{tab:desc}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+Variable & N & Mean & SD & Median & Minimum & Maximum\\
+\midrule
+Life expectancy (years) & 189 & 72.38 & 8.04 & 73.08 & 31.53 & 86.15 \\
+PM\textsubscript{2.5} ($\mu$g/m\textsuperscript{3}) & 189 & 22.21 & 14.64 & 18.24 & 3.78 & 99.86 \\
+GDP per capita (current US\$) & 189 & 15,481.53 & 23,578.37 & 6,122.38 & 234.31 & 197,142.55 \\
+Health expenditure (\% of GDP) & 189 & 6.50 & 3.18 & 5.71 & 2.13 & 22.22 \\
+Urban population (\%) & 189 & 60.06 & 22.48 & 61.64 & 13.93 & 100.00 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figures~\ref{fig:pmdist} and~\ref{fig:ledist} show the distributions of exposure and life expectancy across all records.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{figures/pm25_distribution.png}
+\caption{Distribution of ambient \pm{} exposure across economies, 2019 (N=200).}\label{fig:pmdist}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{figures/life_expectancy_distribution.png}
+\caption{Distribution of life expectancy at birth across economies, 2019 (N=200).}\label{fig:ledist}
+\end{figure}
+
+Two economies illustrate the range of the data. India had a \pm{} exposure of 53.60~$\mu$g/m\textsuperscript{3} and a life expectancy of 70.75 years; the United Kingdom had 10.29~$\mu$g/m\textsuperscript{3} and 81.37 years. Such a comparison does not isolate the role of pollution, since the two economies differ in many other ways.
+
+The 11 records left out of the models had a median \pm{} of 6.47~$\mu$g/m\textsuperscript{3} and a median life expectancy of 72.93 years, compared with 18.24~$\mu$g/m\textsuperscript{3} and 73.08 years for those included.
+
+\subsection{Correlations}
+The Pearson correlation between \pm{} and life expectancy in the regression sample was -0.255 (Table~\ref{tab:cor}). Log GDP per capita was correlated with both.
+
+\begin{table}[H]\centering\small
+\caption{Pearson correlation matrix (N=189).}\label{tab:cor}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}
+\toprule
+ & Life expectancy & \pm{} & Log GDP & Health exp. & Urban pop.\\
+\midrule
+Life expectancy & 1.000 &  &  &  &  \\
+PM\textsubscript{2.5} & -0.255 & 1.000 &  &  &  \\
+Log GDP per capita & 0.821 & -0.349 & 1.000 &  &  \\
+Health expenditure & 0.216 & -0.397 & 0.290 & 1.000 &  \\
+Urban population & 0.602 & -0.088 & 0.689 & 0.267 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The rank-based (Spearman) correlation between \pm{} and life expectancy was -0.358 in the regression sample. In the full sample of 200 records, the Pearson and Spearman correlations were -0.275 and -0.377.
+
+\subsection{Regression models}
+The unadjusted association was negative (Table~\ref{tab:reg}; Figure~\ref{fig:scatter}). A 10~$\mu$g/m\textsuperscript{3} higher exposure corresponded to -1.40 years (95\% CI -2.66 to -0.13). After adjustment for log GDP per capita the estimate was close to zero, and it remained so in the extended model, where the same contrast corresponded to +0.09 years (95\% CI -0.44 to +0.63). $R^2$ was 0.065, 0.675 and 0.677 for models \ref{eq:m1}--\ref{eq:m3}.
+
+\begin{table}[H]\centering\small
+\caption{Regression estimates: coefficient (HC3 standard error), [95\% CI] and $p$ value.}\label{tab:reg}
+\begin{tabular}{lccc}
+\toprule
+ & Model 1 & Model 2 & Model 3\\
+\midrule
+PM\textsubscript{2.5} & \makecell{-0.1398 (0.0645)\\{}[-0.2663, -0.0133]\\$p$: 0.030} & \makecell{0.0201 (0.0235)\\{}[-0.0260, 0.0662]\\$p$: 0.392} & \makecell{0.0093 (0.0272)\\{}[-0.0440, 0.0626]\\$p$: 0.733} \\ \addlinespace
+Log GDP per capita &  & \makecell{4.7939 (0.2523)\\{}[4.2994, 5.2883]\\$p$: $<$0.001} & \makecell{4.5241 (0.3803)\\{}[3.7788, 5.2693]\\$p$: $<$0.001} \\ \addlinespace
+Health expenditure &  &  & \makecell{-0.0595 (0.1596)\\{}[-0.3722, 0.2532]\\$p$: 0.709} \\ \addlinespace
+Urban population &  &  & \makecell{0.0243 (0.0222)\\{}[-0.0191, 0.0677]\\$p$: 0.273} \\ \addlinespace
+Intercept & \makecell{75.4887 (1.3638)\\{}[72.8156, 78.1618]\\$p$: $<$0.001} & \makecell{29.9595 (2.4649)\\{}[25.1285, 34.7906]\\$p$: $<$0.001} & \makecell{31.4894 (2.6063)\\{}[26.3811, 36.5977]\\$p$: $<$0.001} \\ \addlinespace
+Observations & 189 & 189 & 189 \\
+$R^2$ & 0.0648 & 0.6750 & 0.6774 \\
+Adjusted $R^2$ & 0.0598 & 0.6715 & 0.6704 \\
+AIC & 1314.40 & 1116.62 & 1119.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{figures/figure1_pm25_life_expectancy.pdf}
+\caption{Ambient \pm{} exposure and life expectancy at birth, 2019 (N=189), with the unadjusted linear fit. India and the United Kingdom are highlighted.}\label{fig:scatter}
+\end{figure}
+
+Log GDP per capita was positively associated with life expectancy in both adjusted models. In model~\ref{eq:m3}, a doubling of GDP per capita corresponded to 3.14 more years of life expectancy, holding the other variables constant. The coefficients for health expenditure and urban population were not distinguishable from zero. Adding these two variables changed $R^2$ very little and did not improve the AIC (joint robust Wald test, $p$=0.539).
+
+\subsection{Diagnostics and sensitivity analyses}
+The largest VIF was 2.27. The Breusch--Pagan ($p$=0.085) and RESET ($p$=0.514) tests did not reject at the 5\% level, which does not prove that the assumptions hold. Residuals were strongly non-normal (Jarque--Bera $p<$0.001; Figure~\ref{fig:resid}). Eight observations exceeded the Cook's distance threshold of $4/n$ and 15 exceeded the leverage threshold of $2k/n$. Table~\ref{tab:sens} shows that the estimate stayed positive under each exclusion, and its interval excluded zero only when all Cook-flagged records were removed. The Central African Republic has an unusually low life expectancy in the source series; excluding it gave a coefficient of 0.0163 ($p$=0.543).
+
+A squared \pm{} term added to model~\ref{eq:m3} gave no clear evidence of a curved relationship ($p$=0.376).
+
+\begin{table}[H]\centering\small
+\caption{Sensitivity of the \pm{} coefficient in model 3.}\label{tab:sens}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}
+\toprule
+Sample & N & Coefficient & HC3 SE & 95\% CI & $p$\\
+\midrule
+All observations & 189 & 0.0093 & 0.0272 & [-0.0440, 0.0626] & 0.733 \\
+Exclude Central African Republic & 188 & 0.0163 & 0.0268 & [-0.0362, 0.0688] & 0.543 \\
+Exclude Lesotho & 188 & 0.0172 & 0.0268 & [-0.0354, 0.0698] & 0.522 \\
+Exclude Nigeria & 188 & 0.0242 & 0.0247 & [-0.0241, 0.0726] & 0.326 \\
+Exclude all Cook's flagged & 181 & 0.0398 & 0.0200 & [0.0007, 0.0790] & 0.046 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/extended_model_residual_diagnostics.png}
+\caption{Residual diagnostics for the extended model (model 3).}\label{fig:resid}
+\end{figure}
+
+\section{Discussion}
+\subsection{Principal findings}
+Economies with higher \pm{} exposure had lower life expectancy on average, but this association was not present once GDP per capita was taken into account.
+
+\subsection{Comparison with other studies}
+The unadjusted direction agrees with cross-country studies reporting negative associations~\citep{aboubacar2018,kelly2017}. The adjusted result differs from them, but those studies used other years, countries, exposure measures and models. It also should not be read against life-table estimates of attributable loss~\citep{apte2018}, which apply exposure--response relationships to mortality data and answer a different question.
+
+\subsection{Interpretation}
+The attenuation is consistent with confounding by economic development, which is closely related to life expectancy~\citep{preston1975}. Other explanations remain possible, including omitted variables, error in modelled exposure and the mismatch between exposure in one year and health effects that build up over many years. A non-significant coefficient is not evidence of no effect.
+
+\subsection{Implications}
+The results show that cross-country comparisons of pollution and health depend heavily on how economic development is taken into account. Reports that compare national averages without such adjustment may give a misleading picture. The findings do not provide a reason to relax air quality policy, because this design cannot estimate what would happen to life expectancy if exposure changed.
+
+\subsection{Strengths}
+The study covers a large number of economies, uses public data, compares nested models on a common sample and reports sensitivity analyses, including the one result whose interval excluded zero.
+
+\subsection{Limitations}
+The design is ecological and cross-sectional, so results cannot be applied to individuals or interpreted causally~\citep{morgenstern1995}. Smoking, age structure, sanitation, disease burden and conflict were not included. Complete-case analysis may introduce selection bias. National averages hide variation within countries. Spatial and regional dependence was not modelled, and residual non-normality and influential observations limit confidence in the estimates.
+
+\section{Conclusion}
+In 2019, the negative cross-economy association between ambient \pm{} and life expectancy was attenuated to near zero after adjustment for GDP per capita. Studies with repeated years, richer confounder data and attention to spatial dependence are needed.
+
+\subsection*{Future research}
+Further work could follow the same economies over several years; add smoking, age structure, sanitation and disease burden; examine differences between income groups and world regions; and account for spatial dependence.
+
+\section*{Declarations}
+\textbf{Author} Sai Siddharth Kumar Chitrala is the sole author.\\
+\textbf{Ethics} The analysis uses public, aggregate country-level data and no individual-level data.\\
+\textbf{Data availability} Indicators are available from the World Bank. Code and retained data files are at \url{https://github.com/SiddharthChitrala/AirPollutionResearch}. The exact local download date and historical data revision were not recorded.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
