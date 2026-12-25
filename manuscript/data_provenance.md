@@ -250,6 +250,61 @@ AirPollutionResearch/
 └── manuscript/
     └── data_provenance.md
 ```
+## 8.1 Verification of Original Downloaded Source Files
+
+The original downloaded World Bank CSV files were inspected to verify their metadata and source information.
+
+### World Bank download metadata
+
+The downloaded PM2.5 and life expectancy datasets identify their data source as World Development Indicators.
+
+Both datasets contain the following metadata:
+
+- Data source: World Development Indicators.
+- Last Updated Date: 2026-12-16.
+- Data structure: Country-level records with annual observations.
+- File format: CSV.
+- Observation period: Historical annual indicator series.
+
+The recorded last-updated date refers to the metadata contained in the downloaded files and should not be interpreted as the researcher's download date.
+
+### PM2.5 source verification
+
+The downloaded indicator metadata identifies:
+
+- Indicator code: EN.ATM.PM25.MC.M3.
+- Indicator name: PM2.5 air pollution, mean annual exposure (micrograms per cubic meter).
+- Underlying source: Global Burden of Disease Study 2023.
+- Source publication date: 2026-01-23.
+- Metadata source access date recorded in the file: 2026-04-03.
+- Source organisation: Institute for Health Metrics and Evaluation (IHME).
+
+The underlying estimates cover 1990–2023 and use population-weighted ambient PM2.5 exposure estimates.
+
+### Life expectancy source verification
+
+The downloaded indicator metadata identifies:
+
+- Indicator code: SP.DYN.LE00.IN.
+- Indicator name: Life expectancy at birth, total (years).
+- Main source: World Population Prospects, United Nations.
+- Additional sources: National statistical offices and Eurostat demographic statistics.
+
+The indicator measures the expected number of years a newborn would live if the prevailing mortality patterns at birth remained unchanged throughout life.
+
+### Source-file limitations
+
+The current inventory confirms the existence and structure of the downloaded CSV files.
+
+The exact download date has not yet been independently established.
+
+The GDP and additional-variable datasets require their own indicator metadata and source verification.
+
+SHA-256 file fingerprints are maintained in:
+
+`results/source_file_inventory.txt`
+
+These fingerprints can be used to identify the exact local files used in subsequent analysis.
 
 ## 9. Important Methodological Limitations
 

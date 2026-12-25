@@ -1,0 +1,65 @@
+SOURCE FILE INVENTORY
+============================================================
+Inventory date: 2026-12-25T16:48:01
+Raw data directory: D:\Projects\AirPollutionResearch\data\raw
+Total files: 10
+
+------------------------------------------------------------
+File: data\raw\additional_variables_2019.csv
+Size (bytes): 10783
+Last modified: 2026-12-25T16:26:09.987208
+SHA-256: fe9495082d8e8c64b8ad701d6a3f3a6c10251f1ac019caa348f961bd7fa42fd9
+
+------------------------------------------------------------
+File: data\raw\API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701\API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701.csv
+Size (bytes): 218327
+Last modified: 2026-12-25T15:59:28.045715
+SHA-256: 05aa7fe74a06b0ea75ebf46fe8381931efa75e3f46fc4ec7b194ad246461987c
+
+------------------------------------------------------------
+File: data\raw\API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701\Metadata_Country_API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701.csv
+Size (bytes): 65535
+Last modified: 2026-12-25T15:59:28.071489
+SHA-256: 98f1d08f5e65f1a4a744b6c7c7b164c46a905b93fdbf580b8e10ca58cd542909
+
+------------------------------------------------------------
+File: data\raw\API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701\Metadata_Indicator_API_EN.ATM.PM25.MC.M3_DS2_en_csv_v2_12701.csv
+Size (bytes): 1014
+Last modified: 2026-12-25T15:59:28.045715
+SHA-256: 31c3d6c5bf1d1626e6c8f5299c9842687af818b088cfa07cce4b8e636d931a18
+
+------------------------------------------------------------
+File: data\raw\API_SP.DYN.LE00.IN_DS2_en_csv_v2_372\API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv
+Size (bytes): 242227
+Last modified: 2026-12-25T15:59:20.362425
+SHA-256: 3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136
+
+------------------------------------------------------------
+File: data\raw\API_SP.DYN.LE00.IN_DS2_en_csv_v2_372\Metadata_Country_API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv
+Size (bytes): 65232
+Last modified: 2026-12-25T15:59:20.378408
+SHA-256: eb2b248a5a2dd23d0238b210475ca8a3753d0ae7b1207828c7db377c592880a1
+
+------------------------------------------------------------
+File: data\raw\API_SP.DYN.LE00.IN_DS2_en_csv_v2_372\Metadata_Indicator_API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv
+Size (bytes): 829
+Last modified: 2026-12-25T15:59:20.346345
+SHA-256: 061f2bcbe93612e9c6e64f8d3323947fd50616c09859bca0dbee0e271af6ba2d
+
+------------------------------------------------------------
+File: data\raw\gdp_per_capita_worldbank_2019.csv
+Size (bytes): 10404
+Last modified: 2026-12-25T16:14:23.243364
+SHA-256: d4e232a41aed143944ecd9ace07387cc1b69a887449f964899ca49f90bf25830
+
+------------------------------------------------------------
+File: data\raw\life_expectancy_worldbank.csv
+Size (bytes): 242227
+Last modified: 2026-12-25T15:59:20.362425
+SHA-256: 3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136
+
+------------------------------------------------------------
+File: data\raw\pm25_worldbank.csv
+Size (bytes): 218327
+Last modified: 2026-12-25T15:59:28.045715
+SHA-256: 05aa7fe74a06b0ea75ebf46fe8381931efa75e3f46fc4ec7b194ad246461987c
