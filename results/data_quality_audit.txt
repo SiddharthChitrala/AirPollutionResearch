@@ -1,0 +1,48 @@
+AIR POLLUTION RESEARCH: DATA QUALITY AUDIT
+Audit date: 2026-12-25
+Study year: 2019
+
+========== INPUT DATASETS ==========
+GDP research dataset: (200, 5)
+Additional variables dataset: (261, 4)
+
+All required columns are present.
+
+========== DUPLICATE CHECKS ==========
+GDP dataset duplicate country codes: 0
+Additional dataset duplicate country codes: 0
+
+========== MISSING VALUES: GDP DATASET ==========
+country_code       0
+country            0
+pm25               0
+life_expectancy    0
+gdp_per_capita     4
+
+========== MISSING VALUES: ADDITIONAL DATASET ==========
+country_code                   0
+health_expenditure_pct_gdp    24
+secondary_enrolment           72
+urban_population_pct           0
+
+========== MERGE CHECK ==========
+Rows before merge: 200
+Rows after merge: 200
+Unmatched research records: 0
+
+========== FINAL ANALYSIS SAMPLE ==========
+Original research records: 200
+Complete observations: 189
+Excluded observations: 11
+
+========== VARIABLE RANGES ==========
+life_expectancy: minimum=31.5300, maximum=86.1510
+pm25: minimum=3.7824, maximum=99.8585
+log_gdp: minimum=5.4566, maximum=12.1917
+health_expenditure_pct_gdp: minimum=2.1271, maximum=22.2229
+urban_population_pct: minimum=13.9278, maximum=100.0000
+
+========== INDIA AND UK ==========
+country_code        country      pm25  life_expectancy  gdp_per_capita  health_expenditure_pct_gdp  urban_population_pct
+         IND          India 53.598149        70.746000     2041.428637                    2.952998             33.813958
+         GBR United Kingdom 10.289071        81.369122    43361.299804                    9.979541             82.669942

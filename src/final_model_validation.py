@@ -1,0 +1,206 @@
+
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+import matplotlib.pyplot as plt
+
+from statsmodels.stats.diagnostic import (
+    het_breuschpagan,
+    linear_reset
+)
+from statsmodels.stats.stattools import durbin_watson
+
+# -----------------------------------------
+# 1. Load and merge data
+# -----------------------------------------
+
+df = pd.read_csv(
+    "data/processed/air_pollution_life_expectancy_gdp_2019.csv"
+)
+
+additional = pd.read_csv(
+    "data/raw/additional_variables_2019.csv"
+)
+
+df = df.merge(
+    additional[
+        [
+            "country_code",
+            "health_expenditure_pct_gdp",
+            "urban_population_pct"
+        ]
+    ],
+    on="country_code",
+    how="left",
+    validate="one_to_one"
+)
+
+df["log_gdp"] = np.log(df["gdp_per_capita"])
+
+required = [
+    "life_expectancy",
+    "pm25",
+    "log_gdp",
+    "health_expenditure_pct_gdp",
+    "urban_population_pct"
+]
+
+analysis = df.dropna(subset=required).copy()
+
+# -----------------------------------------
+# 2. Fit extended model
+# -----------------------------------------
+
+predictors = [
+    "pm25",
+    "log_gdp",
+    "health_expenditure_pct_gdp",
+    "urban_population_pct"
+]
+
+X = sm.add_constant(analysis[predictors])
+y = analysis["life_expectancy"]
+
+# Ordinary OLS fit for diagnostic tests
+ols_model = sm.OLS(y, X).fit()
+
+# HC3 robust inference
+robust_model = ols_model.get_robustcov_results(cov_type="HC3")
+
+print("========== MODEL SUMMARY ==========")
+print("Observations:", int(ols_model.nobs))
+print("R-squared:", round(ols_model.rsquared, 4))
+
+# -----------------------------------------
+# 3. Breusch-Pagan test
+# -----------------------------------------
+
+bp = het_breuschpagan(
+    ols_model.resid,
+    ols_model.model.exog
+)
+
+print("\n========== BREUSCH-PAGAN TEST ==========")
+print("LM statistic:", round(bp[0], 4))
+print("LM p-value:", round(bp[1], 4))
+print("F statistic:", round(bp[2], 4))
+print("F p-value:", round(bp[3], 4))
+
+# -----------------------------------------
+# 4. Ramsey RESET test
+# -----------------------------------------
+
+reset = linear_reset(
+    ols_model,
+    power=2,
+    use_f=True
+)
+
+print("\n========== RAMSEY RESET TEST ==========")
+print("F statistic:", round(float(reset.statistic), 4))
+print("P-value:", round(float(reset.pvalue), 4))
+
+# -----------------------------------------
+# 5. Durbin-Watson statistic
+# -----------------------------------------
+
+dw = durbin_watson(ols_model.resid)
+
+print("\n========== DURBIN-WATSON ==========")
+print("Statistic:", round(dw, 4))
+print("Note: Cross-sectional data have no natural time order.")
+
+# -----------------------------------------
+# 6. Influence diagnostics
+# -----------------------------------------
+
+influence = ols_model.get_influence()
+
+diagnostics = analysis[
+    ["country_code", "country"]
+].copy()
+
+diagnostics["standardized_residual"] = (
+    influence.resid_studentized_internal
+)
+
+diagnostics["leverage"] = influence.hat_matrix_diag
+diagnostics["cooks_distance"] = influence.cooks_distance[0]
+
+n = len(analysis)
+k = X.shape[1]
+
+cooks_threshold = 4 / n
+leverage_threshold = 2 * k / n
+
+print("\n========== INFLUENCE THRESHOLDS ==========")
+print("Cook's distance threshold:", round(cooks_threshold, 4))
+print("Leverage threshold:", round(leverage_threshold, 4))
+
+print("\n========== LARGEST COOK'S DISTANCES ==========")
+
+print(
+    diagnostics.sort_values(
+        "cooks_distance",
+        ascending=False
+    ).head(10).round(4).to_string(index=False)
+)
+
+flagged = diagnostics[
+    diagnostics["cooks_distance"] > cooks_threshold
+]
+
+print("\nObservations above Cook's distance threshold:")
+print(flagged[["country_code", "country", "cooks_distance"]].to_string(index=False))
+
+# -----------------------------------------
+# 7. Save diagnostic results
+# -----------------------------------------
+
+diagnostics.to_csv(
+    "results/extended_model_influence.csv",
+    index=False
+)
+
+# -----------------------------------------
+# 8. Residual plots
+# -----------------------------------------
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+# Residuals versus fitted values
+axes[0].scatter(
+    ols_model.fittedvalues,
+    ols_model.resid,
+    alpha=0.7
+)
+
+axes[0].axhline(0, linestyle="--")
+axes[0].set_xlabel("Fitted life expectancy")
+axes[0].set_ylabel("Residual")
+axes[0].set_title("Residuals versus fitted values")
+
+# Residual histogram
+axes[1].hist(
+    ols_model.resid,
+    bins=20,
+    edgecolor="black"
+)
+
+axes[1].set_xlabel("Residual")
+axes[1].set_ylabel("Frequency")
+axes[1].set_title("Distribution of residuals")
+
+plt.tight_layout()
+
+plt.savefig(
+    "figures/extended_model_residual_diagnostics.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("\nSaved:")
+print("results/extended_model_influence.csv")
+print("figures/extended_model_residual_diagnostics.png")
