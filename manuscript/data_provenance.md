@@ -34,24 +34,17 @@ All six indicators were obtained from the World Bank's World Development Indicat
 - World Bank Indicators API: https://api.worldbank.org/v2/
 - World Bank API documentation: https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information
 
-## 3. API Retrieval Method
+## 3. Retrieval files and data vintage
 
-Data were retrieved programmatically using the World Bank Indicators API, version 2.
+The retained PM2.5 and life-expectancy sources are World Bank WDI wide-format CSV exports. Each export has four preamble rows before its data header and records `Data Source = World Development Indicators` and `Last Updated Date = 2026-12-16`. This is the update date embedded in the export; it is not evidence of the date the local file was downloaded.
 
-The API supports:
+GDP per capita, the three additional indicators, and several indicator metadata files were obtained using the World Bank Indicators API v2 scripts retained in `src/`. The API calls request 2019 values and set `per_page=20000`; the retained CSV products are preserved, but the exact request/download timestamp and original JSON response bodies are not recorded.
 
-- Year-specific data retrieval using the `date` parameter.
-- JSON responses using the `format=json` parameter.
-- Pagination using the `page` and `per_page` parameters.
-- Retrieval of multiple indicators through indicator codes.
+The observed year (2019), the database update date (where present), the underlying source's publication/access dates, and the local download date are distinct. The local download date is unknown and is not inferred from file-system modification times. The local files and their SHA-256 hashes are retained for computational reproducibility.
 
-An example API request for life expectancy in 2019 is:
+The API documents year-specific requests and pagination. A representative request is:
 
-`https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2019&format=json&per_page=2000`
-
-The API documentation describes these query parameters and retrieval methods.
-
-**Important reproducibility note:** The exact retrieval date, original API responses, and database revision identifiers should be recorded separately where available. The API documentation establishes the retrieval method, not the historical version of the underlying estimates.
+`https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?date=2019&format=json&per_page=20000`
 
 ## 4. Data Preparation
 
@@ -91,7 +84,7 @@ The additional dataset contained:
 - Secondary school enrolment
 - Urban population
 
-The datasets were merged while retaining the original 200 research observations.
+The datasets were merged while retaining the original 200 research observations. These are World Bank country/economy records, not a sample of 200 sovereign countries: the preparation script filters using the World Bank metadata region field, and the sample includes economies/territories such as Greenland.
 
 The merge validation identified no unmatched research records and no duplicate country codes in either input dataset.
 
@@ -217,101 +210,19 @@ The original downloaded datasets were retained separately from the processed dat
 
 ## 8. Data Storage and Project Organisation
 
-The research project uses the following directory structure:
+The project separates retained source files (`data/raw/`), reproducible processed datasets (`data/processed/`), scripts (`src/`), results, figures and manuscript documents. The expanded master pipeline rebuilds the two processed datasets from the retained local files and then runs the documented analyses. It does not download or replace raw data.
 
-```text
-AirPollutionResearch/
-â”‚
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â”‚   â”œâ”€â”€ World Bank original downloads
-â”‚   â”‚   â”œâ”€â”€ gdp_per_capita_worldbank_2019.csv
-â”‚   â”‚   â””â”€â”€ additional_variables_2019.csv
-â”‚   â”‚
-â”‚   â””â”€â”€ processed/
-â”‚       â”œâ”€â”€ air_pollution_life_expectancy_2019.csv
-â”‚       â””â”€â”€ air_pollution_life_expectancy_gdp_2019.csv
-â”‚
-â”œâ”€â”€ figures/
-â”‚   â”œâ”€â”€ figure1_pm25_life_expectancy.png
-â”‚   â””â”€â”€ figure1_pm25_life_expectancy.pdf
-â”‚
-â”œâ”€â”€ results/
-â”‚   â”œâ”€â”€ table1_descriptive_statistics.csv
-â”‚   â”œâ”€â”€ table2_correlations.csv
-â”‚   â”œâ”€â”€ table3_regression_results.csv
-â”‚   â”œâ”€â”€ table3_model_summary.csv
-â”‚   â”œâ”€â”€ table4_influence_sensitivity.csv
-â”‚   â””â”€â”€ data_quality_audit.txt
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ prepare_dataset.py
-â”‚   â”œâ”€â”€ regression_analysis.py
-â”‚   â”œâ”€â”€ extended_regression.py
-â”‚   â”œâ”€â”€ final_model_validation.py
-â”‚   â”œâ”€â”€ extended_influence_sensitivity.py
-â”‚   â”œâ”€â”€ create_figure1.py
-â”‚   â”œâ”€â”€ create_research_tables.py
-â”‚   â””â”€â”€ data_quality_audit.py
-â”‚
-â””â”€â”€ manuscript/
-    â””â”€â”€ data_provenance.md
-```
-## 8.1 Verification of Original Downloaded Source Files
+All original raw files are retained. Two short-name files (`pm25_worldbank.csv` and `life_expectancy_worldbank.csv`) are byte-identical aliases of the corresponding WDI exports. The raw-source inventory contains 14 files; its SHA-256 values are recorded in `results/source_file_inventory.txt`. A pre-audit manifest in `results/pre_audit_sha256.csv` records hashes for all 97 files present before audit-generated changes, linked to Git commit `821e650f77feaad08351068834e7b23ce847c468`.
 
-The original downloaded World Bank CSV files were inspected to verify their metadata and source information.
+## 8.1 Source metadata and vintage verification
 
-### World Bank download metadata
+Both retained WDI bulk exports identify `Data Source = World Development Indicators` and `Last Updated Date = 2026-12-16`. They contain annual rows for 1960–2025; this export update date is not the study observation year or the local download date.
 
-The downloaded PM2.5 and life expectancy datasets identify their data source as World Development Indicators.
+The PM2.5 WDI metadata identifies `EN.ATM.PM25.MC.M3`, a unit of micrograms per cubic metre, and cites the Global Burden of Disease Study 2023 (GBD 2023) air-pollution estimates. The upstream GHDx record describes global estimates for 1990–2023, identifies IHME as publisher and records publication year 2026, publication date 2026-01-23 and DOI `10.6069/K4TW-Q814`. Its embedded `date accessed: 2026-04-03` is part of the World Bank source-description metadata; it is not evidence of this project's download date. The WDI page and GHDx record were checked against the retained metadata.
 
-Both datasets contain the following metadata:
+The other retained indicator metadata identify: UN Population Prospects, national statistical offices and Eurostat for life expectancy; national accounts/national statistical organisations, OECD files and World Bank estimates for GDP; WHO's Global Health Expenditure Database for health expenditure; UNESCO Institute for Statistics for secondary enrolment; and UN World Urbanization Prospects for urban population. Embedded source access/publication dates describe those upstream source records, not necessarily the retrieval date of the local file.
 
-- Data source: World Development Indicators.
-- Last Updated Date: 2026-12-16.
-- Data structure: Country-level records with annual observations.
-- File format: CSV.
-- Observation period: Historical annual indicator series.
-
-The recorded last-updated date refers to the metadata contained in the downloaded files and should not be interpreted as the researcher's download date.
-
-### PM2.5 source verification
-
-The downloaded indicator metadata identifies:
-
-- Indicator code: EN.ATM.PM25.MC.M3.
-- Indicator name: PM2.5 air pollution, mean annual exposure (micrograms per cubic meter).
-- Underlying source: Global Burden of Disease Study 2023.
-- Source publication date: 2026-01-23.
-- Metadata source access date recorded in the file: 2026-04-03.
-- Source organisation: Institute for Health Metrics and Evaluation (IHME).
-
-The underlying estimates cover 1990â€“2023 and use population-weighted ambient PM2.5 exposure estimates.
-
-### Life expectancy source verification
-
-The downloaded indicator metadata identifies:
-
-- Indicator code: SP.DYN.LE00.IN.
-- Indicator name: Life expectancy at birth, total (years).
-- Main source: World Population Prospects, United Nations.
-- Additional sources: National statistical offices and Eurostat demographic statistics.
-
-The indicator measures the expected number of years a newborn would live if the prevailing mortality patterns at birth remained unchanged throughout life.
-
-### Source-file limitations
-
-The current inventory confirms the existence and structure of the downloaded CSV files.
-
-The exact download date has not yet been independently established.
-
-The GDP and additional-variable datasets require their own indicator metadata and source verification.
-
-SHA-256 file fingerprints are maintained in:
-
-`results/source_file_inventory.txt`
-
-These fingerprints can be used to identify the exact local files used in subsequent analysis.
+The exact local download date and a historical WDI revision identifier are not available. Therefore, computational reproduction from the retained local files is possible, but exact reproduction of the original remote download event or a later WDI vintage is not established. The complete World Bank metadata audit is in `manuscript/indicator_metadata_audit_v2.md`.
 
 ## 9. Important Methodological Limitations
 
@@ -361,13 +272,17 @@ Diagnostic analysis identified several observations with potentially influential
 
 Sensitivity analyses were conducted to assess the stability of the estimated PM2.5 coefficient.
 
-Influential observations were not automatically removed from the primary analysis. The full eligible sample remains the basis for the principal results.
+Influential observations were not automatically removed from the primary analysis. The three regression models use the common 189-case complete sample; the original 200-record sample remains the basis for core descriptive coverage and ranges.
 
 ### 9.7 Database revisions
 
-Historical World Bank estimates may be revised when source data, estimation methods or database versions are updated.
+Historical World Bank estimates may be revised when source data, estimation methods or database versions are updated. The retained PM2.5 and life-expectancy exports record a WDI update date of 2026-12-16, but no historical revision identifier or local download date is recorded.
 
-Consequently, the exact downloaded source files should be retained and their retrieval dates recorded.
+The exact retained files and their SHA-256 hashes are available in `results/source_file_inventory.txt`. File-system modification times are not treated as proof of download dates.
+
+### 9.8 Statistical and dependence limitations
+
+The extended-model residuals are strongly non-normal and include influential observations. HC3 inference, diagnostic tests and sensitivity checks are reported, but these do not correct omitted-variable bias, functional-form misspecification or cross-economy dependence. Spatial or regional dependence was not modelled, so conventional HC3 standard errors may not capture all dependence in the cross-section.
 
 ## 10. Reproducibility Statement
 
@@ -375,14 +290,16 @@ The analysis was conducted using Python in a local Visual Studio Code environmen
 
 Raw datasets, processed datasets, analysis scripts, statistical outputs, figures and audit reports are maintained separately within the project directory.
 
-The data-quality audit provides a reproducible check of the merged research dataset and the complete-case analysis sample.
+The expanded `src/run_research_pipeline.py` rebuilds the processed datasets from retained local source files and regenerates the audit, analyses, tables and figures. The original raw datasets are retained and were not changed by the pipeline. The pre-audit hash manifest records the initial files and Git baseline.
 
-The original downloaded datasets should remain unchanged. Any subsequent corrections or updates should be documented and applied through the data-preparation scripts.
+This supports computational reproduction from the local files. It does not reproduce the original remote download event: exact local retrieval dates, historical API responses and database revision identifiers are not available. Any later source-file updates must be separately downloaded, versioned and documented.
 
 ## 11. References and Documentation
 
 1. World Bank. World Development Indicators. https://data.worldbank.org/
 2. World Bank. Indicators API Documentation. https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information
 3. World Bank. Indicators API v2. https://api.worldbank.org/v2/
+4. World Bank. PM2.5 air pollution, mean annual exposure, indicator EN.ATM.PM25.MC.M3. https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.ATM.PM25.MC.M3
+5. Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Air Pollution Exposure Estimates and Risk Curves 1990–2023. IHME, 2026. DOI: https://doi.org/10.6069/K4TW-Q814. https://ghdx.healthdata.org/record/ihme-data/gbd-2023-air-pollution-exposure-estimates-1990-2023
 
-**Document status:** Data preparation and quality audit completed. Indicator metadata verification and final methodological documentation remain to be completed before manuscript submission.
+**Document status:** Retained-file provenance, WDI indicator metadata, data-quality checks and computational execution have been audited. The local download date and historical WDI revision remain unresolved.

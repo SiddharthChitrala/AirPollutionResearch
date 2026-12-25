@@ -59,23 +59,19 @@ Pearson's correlation coefficient was calculated to assess the linear associatio
 
 ### 3.5.2 Regression models
 
-Ordinary least squares (OLS) regression was used to estimate the association between PM2.5 exposure and life expectancy.
+Ordinary least squares (OLS) regression was used to estimate country/economy-level associations between PM2.5 exposure and life expectancy.
 
-Three models were specified:
+Three models were organized as an analytical hierarchy:
 
-**Model 1: Unadjusted model**
+**Model 1: Unadjusted association** — life expectancy regressed on PM2.5 alone. This is the descriptive cross-economy association, not a causal estimate.
 
-Life expectancy was regressed on PM2.5 exposure alone.
+**Model 2: Economic adjustment** — PM2.5 and the natural logarithm of GDP per capita. GDP was log-transformed to represent its skewed distribution and diminishing-scale relationship with life expectancy.
 
-**Model 2: GDP-adjusted model**
+**Model 3: Extended adjustment** — PM2.5, log GDP, current health expenditure (% GDP) and urban population (% of total population).
 
-The model included PM2.5 exposure and the natural logarithm of GDP per capita. GDP per capita was log-transformed to represent its potentially nonlinear relationship with life expectancy and reduce the influence of its highly skewed distribution.
+The models are presented in this order because they answer progressively conditional association questions; none is selected because it produces the smallest PM2.5 p-value or largest R-squared. Model 1 is the unadjusted descriptive reference, while Models 2 and 3 show how the estimate changes with the stated covariates. This cross-sectional analysis does not identify causal effects, and covariate adjustment does not eliminate residual confounding or guarantee that a covariate is a pre-exposure confounder.
 
-**Model 3: Extended adjusted model**
-
-The model included PM2.5 exposure, log-transformed GDP per capita, health expenditure as a percentage of GDP and urban population as a percentage of the total population.
-
-All three models used the same 189 complete observations to support comparison of their estimates and fit statistics.
+All three models were fit to the same 189 complete observations so their coefficients and fit statistics refer to the same sample. The common sample excludes 11 records with missing GDP or health expenditure; no record was dropped for its PM2.5 or life-expectancy value. Secondary enrolment was not added to these models because coverage is 138/200, and only 136 records are complete for a model requiring that variable alongside the other covariates.
 
 ### 3.5.3 Robust standard errors
 
@@ -85,13 +81,11 @@ The statistical significance threshold was set at 0.05. Statistical significance
 
 ## 3.6 Model diagnostics and sensitivity analysis
 
-The extended regression model was assessed using diagnostic procedures.
+The extended regression model was assessed using diagnostic procedures. The Breusch–Pagan test screened for heteroscedasticity; Ramsey RESET and a quadratic PM2.5 term screened for functional-form departures; VIFs assessed predictor collinearity; and residual plots and the Jarque–Bera test assessed residual shape. HC3 standard errors were used regardless of the heteroscedasticity-test result.
 
-The Breusch–Pagan test was used to examine evidence of heteroscedasticity. The Ramsey RESET test was used to assess potential functional-form misspecification. Variance inflation factors (VIFs) were examined to assess multicollinearity.
+Cook's distance and leverage were calculated for the extended model. The reference thresholds `4/n` and `2k/n` are screening heuristics, not deletion rules. All 189 observations were retained in the main models.
 
-Residual diagnostics and Cook's distance were used to identify potentially influential observations. Observations flagged by influence diagnostics were retained in the primary analysis.
-
-Sensitivity analyses examined changes in the PM2.5 coefficient after excluding selected influential observations. These analyses were treated as exploratory and were not used to replace the primary full-sample estimate.
+Sensitivity analyses excluded individual high-influence records and all Cook's-distance-flagged records in turn. They are reported as sensitivity checks only, not replacements for the full-sample estimate. Durbin–Watson is not interpreted because a cross-section has no natural observation order.
 
 ## 3.7 Missing data
 

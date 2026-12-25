@@ -122,6 +122,10 @@ record(f"Unmatched research records: {(merged['_merge'] != 'both').sum()}")
 # 7. Reconstruct complete-case sample
 # -----------------------------------------
 
+nonmissing_gdp = merged["gdp_per_capita"].dropna()
+if (nonmissing_gdp <= 0).any():
+    raise ValueError("GDP per capita must be positive before log transformation.")
+
 merged["log_gdp"] = np.log(merged["gdp_per_capita"])
 
 analysis_columns = [
@@ -143,7 +147,25 @@ record(f"Excluded observations: {len(df) - len(complete)}")
 # 8. Variable range checks
 # -----------------------------------------
 
-record("\n========== VARIABLE RANGES ==========")
+record("\n========== VARIABLE RANGES: FULL RESEARCH SAMPLE ==========")
+
+research_variables = [
+    "pm25",
+    "life_expectancy",
+    "gdp_per_capita",
+    "health_expenditure_pct_gdp",
+    "secondary_enrolment",
+    "urban_population_pct",
+]
+
+for column in research_variables:
+    values = merged[column].dropna()
+    record(
+        f"{column}: minimum={values.min():.4f}, "
+        f"maximum={values.max():.4f}, available={len(values)}"
+    )
+
+record("\n========== VARIABLE RANGES: EXTENDED COMPLETE-CASE SAMPLE ==========")
 
 for column in analysis_columns:
     record(

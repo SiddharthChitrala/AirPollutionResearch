@@ -8,7 +8,7 @@ from statsmodels.stats.diagnostic import (
     het_breuschpagan,
     linear_reset
 )
-from statsmodels.stats.stattools import durbin_watson
+from statsmodels.stats.stattools import durbin_watson, jarque_bera
 
 # -----------------------------------------
 # 1. Load and merge data
@@ -66,10 +66,23 @@ ols_model = sm.OLS(y, X).fit()
 
 # HC3 robust inference
 robust_model = ols_model.get_robustcov_results(cov_type="HC3")
+joint_adjustment_test = robust_model.wald_test(
+    "health_expenditure_pct_gdp = 0, urban_population_pct = 0",
+    scalar=True,
+)
+
+quadratic_X = X.copy()
+quadratic_X["pm25_squared"] = analysis["pm25"] ** 2
+quadratic_model = sm.OLS(y, quadratic_X).fit(cov_type="HC3")
 
 print("========== MODEL SUMMARY ==========")
 print("Observations:", int(ols_model.nobs))
 print("R-squared:", round(ols_model.rsquared, 4))
+print(
+    "HC3 joint Wald test for health expenditure and urban population:",
+    "statistic=", round(float(joint_adjustment_test.statistic), 4),
+    "p-value=", float(joint_adjustment_test.pvalue),
+)
 
 # -----------------------------------------
 # 3. Breusch-Pagan test
@@ -95,6 +108,9 @@ reset = linear_reset(
     power=2,
     use_f=True
 )
+jb_statistic, jb_p_value, residual_skewness, residual_kurtosis = (
+    jarque_bera(ols_model.resid)
+)
 
 print("\n========== RAMSEY RESET TEST ==========")
 print("F statistic:", round(float(reset.statistic), 4))
@@ -110,6 +126,19 @@ print("\n========== DURBIN-WATSON ==========")
 print("Statistic:", round(dw, 4))
 print("Note: Cross-sectional data have no natural time order.")
 
+print("\n========== JARQUE-BERA RESIDUAL NORMALITY TEST ==========")
+print("Statistic:", round(float(jb_statistic), 4))
+print("P-value:", float(jb_p_value))
+print("Residual skewness:", round(float(residual_skewness), 4))
+print("Residual kurtosis:", round(float(residual_kurtosis), 4))
+
+quadratic_ci = quadratic_model.conf_int().loc["pm25_squared"]
+print("\n========== QUADRATIC PM2.5 SENSITIVITY ==========")
+print("PM2.5-squared coefficient:", quadratic_model.params["pm25_squared"])
+print("HC3 standard error:", quadratic_model.bse["pm25_squared"])
+print("P-value:", quadratic_model.pvalues["pm25_squared"])
+print("95% confidence interval:", quadratic_ci.tolist())
+
 # -----------------------------------------
 # 6. Influence diagnostics
 # -----------------------------------------
@@ -122,6 +151,9 @@ diagnostics = analysis[
 
 diagnostics["standardized_residual"] = (
     influence.resid_studentized_internal
+)
+diagnostics["externally_studentized_residual"] = (
+    influence.resid_studentized_external
 )
 
 diagnostics["leverage"] = influence.hat_matrix_diag
@@ -149,6 +181,12 @@ print(
 flagged = diagnostics[
     diagnostics["cooks_distance"] > cooks_threshold
 ]
+high_leverage = diagnostics[
+    diagnostics["leverage"] > leverage_threshold
+]
+
+print("High-leverage observations:", len(high_leverage))
+print("Cook's-distance flagged observations:", len(flagged))
 
 print("\nObservations above Cook's distance threshold:")
 print(flagged[["country_code", "country", "cooks_distance"]].to_string(index=False))
@@ -160,6 +198,55 @@ print(flagged[["country_code", "country", "cooks_distance"]].to_string(index=Fal
 diagnostics.to_csv(
     "results/extended_model_influence.csv",
     index=False
+)
+
+test_results = pd.DataFrame([
+    {
+        "Diagnostic": "Breusch-Pagan LM",
+        "Statistic": bp[0],
+        "P_value": bp[1],
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Breusch-Pagan F",
+        "Statistic": bp[2],
+        "P_value": bp[3],
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Ramsey RESET F (power=2)",
+        "Statistic": float(reset.statistic),
+        "P_value": float(reset.pvalue),
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Jarque-Bera residual normality",
+        "Statistic": float(jb_statistic),
+        "P_value": float(jb_p_value),
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Joint HC3 Wald test: health expenditure and urban population",
+        "Statistic": float(joint_adjustment_test.statistic),
+        "P_value": float(joint_adjustment_test.pvalue),
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Quadratic PM2.5 term (HC3 t test; sensitivity)",
+        "Statistic": quadratic_model.tvalues["pm25_squared"],
+        "P_value": quadratic_model.pvalues["pm25_squared"],
+        "Observations": n,
+    },
+    {
+        "Diagnostic": "Durbin-Watson (order-dependent; not interpreted)",
+        "Statistic": dw,
+        "P_value": np.nan,
+        "Observations": n,
+    },
+])
+test_results.to_csv(
+    "results/extended_model_test_diagnostics.csv",
+    index=False,
 )
 
 # -----------------------------------------
@@ -203,4 +290,5 @@ plt.close()
 
 print("\nSaved:")
 print("results/extended_model_influence.csv")
+print("results/extended_model_test_diagnostics.csv")
 print("figures/extended_model_residual_diagnostics.png")

@@ -113,6 +113,7 @@ sns.regplot(
     data=df,
     x="pm25",
     y="life_expectancy",
+    seed=2026,
     scatter_kws={"alpha": 0.65},
     line_kws={"color": "red"}
 )

@@ -53,6 +53,8 @@ These sources are combined to produce geographically consistent estimates, inclu
 
 Population-weighted exposure is calculated using the spatial distribution of people in urban and rural areas.
 
+The retained WDI bulk export identifies a database `Last Updated Date` of 2026-12-16. The cited GBD 2023 source record covers 1990–2023 and records an IHME publication date of 2026-01-23 (DOI: `10.6069/K4TW-Q814`). These are database/source-vintage dates, not the 2019 observation year or a verified local download date.
+
 ### Relevance to this research
 
 PM2.5 is the primary explanatory variable because the research investigates whether countries with higher average ambient particulate exposure tend to have different levels of life expectancy.

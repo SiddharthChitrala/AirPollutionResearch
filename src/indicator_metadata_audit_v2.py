@@ -1,7 +1,9 @@
 
-import pandas as pd
+import ast
 from pathlib import Path
 from datetime import date
+
+import pandas as pd
 
 # =====================================================
 # 1. PROJECT PATHS
@@ -58,19 +60,45 @@ expected_codes = {
 
 
 # =====================================================
-# 4. PREVIOUSLY AUDITED DATA COVERAGE
+# 4. RECOMPUTE RESEARCH-SAMPLE DATA COVERAGE
 # =====================================================
 
-coverage = {
-    "PM2.5 exposure": 200,
-    "Life expectancy": 200,
-    "GDP per capita": 196,
-    "Health expenditure": 192,
-    "Secondary enrolment": 138,
-    "Urban population": 200,
-}
+gdp_data = pd.read_csv(
+    PROJECT_DIR / "data" / "processed"
+    / "air_pollution_life_expectancy_gdp_2019.csv"
+)
+additional_data = pd.read_csv(
+    RAW_DIR / "additional_variables_2019.csv"
+)
+research = gdp_data.merge(
+    additional_data,
+    on="country_code",
+    how="left",
+    validate="one_to_one",
+)
 
-ORIGINAL_SAMPLE_SIZE = 200
+coverage_columns = {
+    "PM2.5 exposure": "pm25",
+    "Life expectancy": "life_expectancy",
+    "GDP per capita": "gdp_per_capita",
+    "Health expenditure": "health_expenditure_pct_gdp",
+    "Secondary enrolment": "secondary_enrolment",
+    "Urban population": "urban_population_pct",
+}
+coverage = {
+    variable: int(research[column].notna().sum())
+    for variable, column in coverage_columns.items()
+}
+ORIGINAL_SAMPLE_SIZE = len(research)
+
+units = {
+    "PM2.5 exposure": "µg/m³",
+    "Life expectancy": "years",
+    "GDP per capita": "current US$ per person",
+    "Health expenditure": "% of GDP",
+    "Secondary enrolment": "gross enrolment ratio (%)",
+    "Urban population": "% of total population",
+}
 
 
 # =====================================================
@@ -135,9 +163,16 @@ for variable, file_path in metadata_files.items():
         row, ["sourceNote", "SOURCE_NOTE"]
     )
 
-    # Extract readable source name from API metadata
-    if isinstance(source, dict):
-        source = source.get("value")
+    if isinstance(source, str):
+        try:
+            parsed_source = ast.literal_eval(source)
+        except (SyntaxError, ValueError):
+            parsed_source = None
+        if isinstance(parsed_source, dict):
+            source = parsed_source.get("value")
+
+    if not source:
+        source = "World Development Indicators"
 
     # Validate required fields
     if indicator_code != expected_codes[variable]:
@@ -165,6 +200,7 @@ for variable, file_path in metadata_files.items():
         "Variable": variable,
         "Indicator code": indicator_code,
         "Indicator name": indicator_name,
+        "Unit": units[variable],
         "World Bank source": source,
         "Source organisation": source_organisation,
         "Definition": definition,
@@ -199,6 +235,11 @@ audit.to_csv(
     csv_path,
     index=False,
     encoding="utf-8-sig"
+)
+audit.to_csv(
+    RESULTS_DIR / "indicator_metadata_audit.csv",
+    index=False,
+    encoding="utf-8-sig",
 )
 
 
@@ -236,6 +277,10 @@ with open(report_path, "w", encoding="utf-8") as file:
 
         file.write(
             f"- Indicator name: {record['Indicator name']}\n"
+        )
+
+        file.write(
+            f"- Unit: {record['Unit']}\n"
         )
 
         file.write(
@@ -297,9 +342,29 @@ with open(report_path, "w", encoding="utf-8") as file:
     )
 
     file.write(
-        "The coverage figures in this report are carried forward "
-        "from the earlier data audit and must be independently "
-        "recalculated against the research dataset.\n"
+        "Coverage was recalculated from the 200-record processed "
+        "research dataset joined to the retained additional-variable "
+        "file by country_code.\n\n"
+    )
+
+    file.write(
+        "The World Bank export's Last Updated Date is not the local "
+        "download date. The underlying PM2.5 source metadata describes "
+        "GBD 2023 estimates; reference year 2019 is distinct from the "
+        "estimate vintage and publication dates.\n\n"
+    )
+
+    file.write(
+        "Official metadata cross-checks: World Bank WDI indicator pages "
+        "and the IHME GHDx GBD 2023 air-pollution record.\n\n"
+    )
+    file.write(
+        "- https://databank.worldbank.org/metadataglossary/"
+        "world-development-indicators/series/EN.ATM.PM25.MC.M3\n"
+    )
+    file.write(
+        "- https://ghdx.healthdata.org/record/ihme-data/"
+        "gbd-2023-air-pollution-exposure-estimates-1990-2023\n"
     )
 
 
@@ -321,8 +386,14 @@ print(
     ].to_string(index=False)
 )
 
+legacy_csv_path = RESULTS_DIR / "indicator_metadata_audit.csv"
+legacy_report_path = MANUSCRIPT_DIR / "indicator_metadata_audit.md"
+legacy_report_path.write_text(report_path.read_text(encoding="utf-8"), encoding="utf-8")
+
 print("\nFiles created:")
 print(csv_path)
+print(legacy_csv_path)
 print(report_path)
+print(legacy_report_path)
 
 print("\nAll six metadata files passed validation.")

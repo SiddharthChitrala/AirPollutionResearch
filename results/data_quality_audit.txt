@@ -35,7 +35,15 @@ Original research records: 200
 Complete observations: 189
 Excluded observations: 11
 
-========== VARIABLE RANGES ==========
+========== VARIABLE RANGES: FULL RESEARCH SAMPLE ==========
+pm25: minimum=1.8464, maximum=99.8585, available=200
+life_expectancy: minimum=31.5300, maximum=86.1510, available=200
+gdp_per_capita: minimum=234.3106, maximum=197142.5486, available=196
+health_expenditure_pct_gdp: minimum=2.1271, maximum=22.2229, available=192
+secondary_enrolment: minimum=20.1929, maximum=156.6354, available=138
+urban_population_pct: minimum=13.9278, maximum=100.0000, available=200
+
+========== VARIABLE RANGES: EXTENDED COMPLETE-CASE SAMPLE ==========
 life_expectancy: minimum=31.5300, maximum=86.1510
 pm25: minimum=3.7824, maximum=99.8585
 log_gdp: minimum=5.4566, maximum=12.1917

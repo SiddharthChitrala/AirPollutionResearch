@@ -10,7 +10,8 @@ Original sample size: 200
 
 - Indicator code: `EN.ATM.PM25.MC.M3`
 - Indicator name: PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)
-- World Bank source: None
+- Unit: µg/m³
+- World Bank source: World Development Indicators
 - Source organisation: Global Burden of Disease Study 2023 (GBD 2023) Air Pollution Exposure Estimates and Risk Curves 1990-2023, GBD Collaborator Network, uri: https://ghdx.healthdata.org/record/ihme-data/gbd-2023-air-pollution-exposure-estimates-1990-2023, note: Need to create account to retrieve data., publisher: Institute for Health Metrics and Evaluation (IHME), date accessed: 2026-04-03, date published: 2026-01-23
 - Available observations: 200
 - Missing observations: 0
@@ -22,7 +23,8 @@ Original sample size: 200
 
 - Indicator code: `SP.DYN.LE00.IN`
 - Indicator name: Life expectancy at birth, total (years)
-- World Bank source: None
+- Unit: years
+- World Bank source: World Development Indicators
 - Source organisation: World Population Prospects, United Nations (UN), uri: UN Population Division;
 Statistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;
 Demographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.
@@ -36,7 +38,8 @@ Demographic Statistics, Eurostat (ESTAT), note: Derived from male and female lif
 
 - Indicator code: `NY.GDP.PCAP.CD`
 - Indicator name: GDP per capita (current US$)
-- World Bank source: {'id': '2', 'value': 'World Development Indicators'}
+- Unit: current US$ per person
+- World Bank source: World Development Indicators
 - Source organisation: Country official statistics, National Statistical Organizations and/or Central Banks;
 National Accounts data files, Organisation for Economic Co-operation and Development (OECD);
 Staff estimates, World Bank (WB)
@@ -50,7 +53,8 @@ Staff estimates, World Bank (WB)
 
 - Indicator code: `SH.XPD.CHEX.GD.ZS`
 - Indicator name: Current health expenditure (% of GDP)
-- World Bank source: {'id': '2', 'value': 'World Development Indicators'}
+- Unit: % of GDP
+- World Bank source: World Development Indicators
 - Source organisation: Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database
 - Available observations: 192
 - Missing observations: 8
@@ -62,7 +66,8 @@ Staff estimates, World Bank (WB)
 
 - Indicator code: `SE.SEC.ENRR`
 - Indicator name: School enrollment, secondary (% gross)
-- World Bank source: {'id': '2', 'value': 'World Development Indicators'}
+- Unit: gross enrolment ratio (%)
+- World Bank source: World Development Indicators
 - Source organisation: Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-11-19, date published: 2026-11
 - Available observations: 138
 - Missing observations: 62
@@ -74,7 +79,8 @@ Staff estimates, World Bank (WB)
 
 - Indicator code: `SP.URB.TOTL.IN.ZS`
 - Indicator name: Urban population (% of total population)
-- World Bank source: {'id': '2', 'value': 'World Development Indicators'}
+- Unit: % of total population
+- World Bank source: World Development Indicators
 - Source organisation: World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division
 - Available observations: 200
 - Missing observations: 0
@@ -99,4 +105,11 @@ All six indicators are distributed through the World Bank World Development Indi
 
 The metadata describe indicator definitions and reported sources. They do not independently establish the accuracy of individual country observations.
 
-The coverage figures in this report are carried forward from the earlier data audit and must be independently recalculated against the research dataset.
+Coverage was recalculated from the 200-record processed research dataset joined to the retained additional-variable file by country_code.
+
+The World Bank export's Last Updated Date is not the local download date. The underlying PM2.5 source metadata describes GBD 2023 estimates; reference year 2019 is distinct from the estimate vintage and publication dates.
+
+Official metadata cross-checks: World Bank WDI indicator pages and the IHME GHDx GBD 2023 air-pollution record.
+
+- https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.ATM.PM25.MC.M3
+- https://ghdx.healthdata.org/record/ihme-data/gbd-2023-air-pollution-exposure-estimates-1990-2023

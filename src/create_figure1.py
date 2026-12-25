@@ -144,7 +144,8 @@ plt.savefig(
 
 plt.savefig(
     "figures/figure1_pm25_life_expectancy.pdf",
-    bbox_inches="tight"
+    bbox_inches="tight",
+    metadata={"CreationDate": None, "ModDate": None},
 )
 
 plt.close()

@@ -37,7 +37,15 @@ The estimated PM2.5 association changes after adjustment for socioeconomic varia
 
 ### 7. Data source and measurement limitations
 
-The indicators are obtained from the World Bank's World Development Indicators. Estimates may involve modelling, revisions and differences in underlying data collection methods. The reference year and the vintage of the downloaded indicator data should be distinguished clearly.
+The indicators are obtained from the World Bank's World Development Indicators. Estimates may involve modelling, revisions and differences in underlying data collection methods. The reference year and the vintage of the downloaded indicator data should be distinguished clearly. The 200 records are World Bank country/economy observations, not 200 sovereign states.
+
+### 8. Residual shape and cross-economy dependence
+
+The extended-model residuals are strongly non-normal and include an influential negative residual. HC3 standard errors do not remedy model misspecification or influential observations. The analysis also does not model spatial or regional dependence among economies; the reported robust standard errors may not account for all forms of cross-sectional dependence.
+
+### 9. Data-vintage traceability
+
+The retained WDI PM2.5 and life-expectancy exports record a last-updated date of 2026-12-16, but the local download date and historical WDI revision identifier are unknown. Computational reproduction from the retained files is possible, but exact reproduction of the original remote acquisition event is not.
 
 ## Overall interpretation
 

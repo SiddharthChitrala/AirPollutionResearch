@@ -16,11 +16,9 @@ However, the disappearance of a statistically significant PM2.5 coefficient afte
 
 ## 5.3 Model diagnostics and sensitivity analysis
 
-The diagnostic analysis did not identify strong evidence of heteroscedasticity or functional-form misspecification using the tests conducted. HC3 heteroscedasticity-robust standard errors were used to provide more reliable inference under possible heteroscedasticity.
+The Breusch–Pagan and Ramsey RESET tests did not reject their null hypotheses at the 5% level, but these results do not prove constant variance or correct functional form. The residuals were strongly non-normal by the Jarque–Bera test and included a large negative residual; HC3 standard errors address heteroscedasticity in the covariance estimate but do not cure misspecification or influential observations.
 
-Influence diagnostics identified several observations with relatively high Cook's distances or leverage. These observations were retained in the primary analysis because automatic exclusion based solely on diagnostic thresholds could introduce bias. Sensitivity analyses excluding influential observations produced changes in the estimated PM2.5 coefficient, demonstrating that the extended-model estimate is sensitive to the composition of the sample.
-
-The sensitivity findings should therefore be considered exploratory. The full-sample model remains the primary reference for interpreting the results.
+Eight records exceeded the heuristic Cook's-distance threshold and 15 exceeded the leverage screen. None was automatically removed. Excluding all Cook-flagged records changed the PM2.5 estimate from +0.0093 (p = 0.733) to +0.0398 (p = 0.046; N = 181). This sensitivity, including the borderline p-value, warrants emphasis and is not a reason to select the reduced-sample estimate. The 189-case full-sample models remain the reference, with all sensitivity results disclosed.
 
 ## 5.4 Strengths of the study
 

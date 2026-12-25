@@ -1,7 +1,9 @@
 
-import pandas as pd
+import ast
 from pathlib import Path
 from datetime import date
+
+import pandas as pd
 
 # Project folders
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -35,15 +37,40 @@ metadata_files = {
         RAW_DIR / "metadata_urban_population.csv",
 }
 
-# Coverage in the original 200-observation research sample
-coverage = {
-    "PM2.5 exposure": 200,
-    "Life expectancy": 200,
-    "GDP per capita": 196,
-    "Health expenditure": 192,
-    "Secondary enrolment": 138,
-    "Urban population": 200,
+gdp_data = pd.read_csv(
+    PROJECT_DIR / "data" / "processed"
+    / "air_pollution_life_expectancy_gdp_2019.csv"
+)
+additional_data = pd.read_csv(RAW_DIR / "additional_variables_2019.csv")
+research = gdp_data.merge(
+    additional_data,
+    on="country_code",
+    how="left",
+    validate="one_to_one",
+)
+coverage_columns = {
+    "PM2.5 exposure": "pm25",
+    "Life expectancy": "life_expectancy",
+    "GDP per capita": "gdp_per_capita",
+    "Health expenditure": "health_expenditure_pct_gdp",
+    "Secondary enrolment": "secondary_enrolment",
+    "Urban population": "urban_population_pct",
 }
+coverage = {
+    variable: int(research[column].notna().sum())
+    for variable, column in coverage_columns.items()
+}
+original_sample_size = len(research)
+complete_case_columns = [
+    "pm25",
+    "life_expectancy",
+    "gdp_per_capita",
+    "health_expenditure_pct_gdp",
+    "urban_population_pct",
+]
+complete_case_count = int(
+    research[complete_case_columns].notna().all(axis=1).sum()
+)
 
 records = []
 
@@ -53,19 +80,41 @@ for variable, file_path in metadata_files.items():
         raise FileNotFoundError(f"Missing metadata file: {file_path}")
 
     metadata = pd.read_csv(file_path).iloc[0]
+    metadata = metadata.rename(index={
+        "INDICATOR_CODE": "id",
+        "INDICATOR_NAME": "name",
+        "SOURCE_NOTE": "sourceNote",
+        "SOURCE_ORGANIZATION": "sourceOrganization",
+    })
+    source = metadata.get("source")
+    if isinstance(source, str):
+        try:
+            source = ast.literal_eval(source)
+        except (SyntaxError, ValueError):
+            pass
+    if isinstance(source, dict):
+        source = source.get("value")
+    if not source:
+        source = "World Development Indicators"
 
     records.append({
         "Variable": variable,
         "Indicator code": metadata.get("id"),
         "Indicator name": metadata.get("name"),
-        "World Bank source": metadata.get("source", {}).get("value")
-            if isinstance(metadata.get("source"), dict)
-            else metadata.get("source"),
+        "Unit": {
+            "PM2.5 exposure": "µg/m³",
+            "Life expectancy": "years",
+            "GDP per capita": "current US$ per person",
+            "Health expenditure": "% of GDP",
+            "Secondary enrolment": "gross enrolment ratio (%)",
+            "Urban population": "% of total population",
+        }[variable],
+        "World Bank source": source,
         "Source organisation": metadata.get("sourceOrganization"),
         "Definition": metadata.get("sourceNote"),
         "Available observations": coverage[variable],
-        "Original sample size": 200,
-        "Metadata file": str(file_path.relative_to(PROJECT_DIR)),
+        "Original sample size": original_sample_size,
+        "Metadata file": file_path.relative_to(PROJECT_DIR).as_posix(),
     })
 
 # Create consolidated table
@@ -87,13 +136,14 @@ with open(report_path, "w", encoding="utf-8") as file:
         file.write(f"### {record['Variable']}\n\n")
         file.write(f"- Indicator code: `{record['Indicator code']}`\n")
         file.write(f"- Indicator name: {record['Indicator name']}\n")
+        file.write(f"- Unit: {record['Unit']}\n")
         file.write(f"- Source: {record['World Bank source']}\n")
         file.write(
             f"- Source organisation: {record['Source organisation']}\n"
         )
         file.write(
             f"- Available observations: "
-            f"{record['Available observations']} / 200\n"
+            f"{record['Available observations']} / {original_sample_size}\n"
         )
         file.write(f"- Metadata file: `{record['Metadata file']}`\n\n")
         file.write(f"**Definition:** {record['Definition']}\n\n")
@@ -103,14 +153,15 @@ with open(report_path, "w", encoding="utf-8") as file:
     file.write("|---|---:|---:|\n")
 
     for variable, available in coverage.items():
-        missing = 200 - available
+        missing = original_sample_size - available
         file.write(f"| {variable} | {available} | {missing} |\n")
 
     file.write("\n## Complete-case analysis\n\n")
     file.write(
-        "The extended regression analysis uses 189 observations "
-        "with complete data for all variables included in that model. "
-        "The original research sample contains 200 observations.\n\n"
+        f"The extended regression analysis uses {complete_case_count} "
+        f"observations with complete data for all variables included "
+        f"in that model. The original research sample contains "
+        f"{original_sample_size} observations.\n\n"
     )
 
     file.write("## Important metadata limitation\n\n")

@@ -1,0 +1,8 @@
+Diagnostic,Statistic,P_value,Observations
+Breusch-Pagan LM,8.185984450193676,0.08499807211222674,189
+Breusch-Pagan F,2.0825558437154714,0.08482160323407019,189
+Ramsey RESET F (power=2),0.428569209478455,0.5135138065100132,189
+Jarque-Bera residual normality,940.3207323305401,6.485558257632165e-205,189
+Joint HC3 Wald test: health expenditure and urban population,0.6207960277967844,0.538638346724073,189
+Quadratic PM2.5 term (HC3 t test; sensitivity),-0.884783838886723,0.37627322746029546,189
+Durbin-Watson (order-dependent; not interpreted),1.9139429513481245,,189

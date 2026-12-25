@@ -54,11 +54,14 @@ for variable, label in variables:
             f"{significance(result['P_value'])}"
         )
 
-        standard_error = (
-            f"({result['HC3_Standard_Error']:.4f})"
+        standard_error = f"({result['HC3_Standard_Error']:.4f})"
+        confidence_interval = (
+            f"[{result['CI_lower']:.4f}, {result['CI_upper']:.4f}]"
         )
 
-        row[model] = f"{coefficient} {standard_error}"
+        row[model] = (
+            f"{coefficient} {standard_error} {confidence_interval}"
+        )
 
     rows.append(row)
 
@@ -112,7 +115,11 @@ report = f"""# Table 3. Regression analysis
 {markdown}
 
 **Notes:** Coefficients are reported with HC3 robust standard errors
-in parentheses.
+in parentheses and 95% confidence intervals in brackets. The PM2.5
+coefficient is the conditional difference in life expectancy (years)
+per 1 µg/m³ difference in PM2.5; log GDP is the natural logarithm of
+GDP per capita in current US dollars. Estimates are observational
+associations, not causal effects.
 
 * p < 0.05; ** p < 0.01; *** p < 0.001.
 

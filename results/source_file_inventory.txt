@@ -1,8 +1,8 @@
 SOURCE FILE INVENTORY
 ============================================================
-Inventory date: 2026-12-25T16:48:01
+Inventory date: 2026-12-25T18:34:32
 Raw data directory: D:\Projects\AirPollutionResearch\data\raw
-Total files: 10
+Total files: 14
 
 ------------------------------------------------------------
 File: data\raw\additional_variables_2019.csv
@@ -57,6 +57,30 @@ File: data\raw\life_expectancy_worldbank.csv
 Size (bytes): 242227
 Last modified: 2026-12-25T15:59:20.362425
 SHA-256: 3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136
+
+------------------------------------------------------------
+File: data\raw\metadata_gdp_per_capita.csv
+Size (bytes): 973
+Last modified: 2026-12-25T16:52:12.059380
+SHA-256: d6ab518db54f72e719122a14be32cc1799d9830c6f373fcfe62d291a7acdd131
+
+------------------------------------------------------------
+File: data\raw\metadata_health_expenditure.csv
+Size (bytes): 669
+Last modified: 2026-12-25T16:52:12.196792
+SHA-256: eabfc32db59d754106738f2597d66ea32acf3b2e9ac93db5b74037ae01d24eb9
+
+------------------------------------------------------------
+File: data\raw\metadata_secondary_enrolment.csv
+Size (bytes): 1040
+Last modified: 2026-12-25T16:52:12.301540
+SHA-256: 8eb35c90f0d44dfa0e5bec4fc99dc28b1652baf63fc07b4819b365f47a809de4
+
+------------------------------------------------------------
+File: data\raw\metadata_urban_population.csv
+Size (bytes): 657
+Last modified: 2026-12-25T16:52:12.417712
+SHA-256: 53197a217a9facff82931d87d7ce24165324d6e083a5b3feba7e23e5cd70e3fc
 
 ------------------------------------------------------------
 File: data\raw\pm25_worldbank.csv

@@ -51,14 +51,20 @@ All three models were estimated using ordinary least squares with HC3 heterosced
 
 All models used 189 observations.
 
-## 3. Diagnostic results
+## 3. Diagnostic and model-comparison results
 
-- Breusch-Pagan test p-value: 0.085
-- Ramsey RESET test p-value: 0.5135
-- Durbin-Watson statistic: 1.9139
-- Eight observations exceeded the Cook's distance threshold.
+- Breusch–Pagan LM p-value: 0.0850 (F-test p = 0.0848); this does not prove homoscedasticity.
+- Ramsey RESET F p-value: 0.5135; this does not prove correct functional form.
+- Jarque–Bera residual normality statistic: 940.32, p = 6.49 × 10⁻²⁰⁵; the residual distribution is markedly non-normal.
+- Quadratic PM2.5 sensitivity term: coefficient = -0.00151, HC3 SE = 0.00171, p = 0.3763, 95% CI [-0.00486, 0.00184].
+- Eight observations exceeded the heuristic Cook's-distance threshold 4/n = 0.0212; 15 exceeded the leverage screen 2k/n = 0.0529. All were retained in the main models.
+- Adding health expenditure and urban population to Model 2 changed R² by +0.0024, adjusted R² by -0.0011, and AIC by +2.61. The adjusted model's joint HC3 Wald test for those two added terms returned p = 0.539.
 
-HC3 robust standard errors were used throughout.
+HC3 robust standard errors were used for regression inference. Durbin–Watson was 1.9139, but it is not interpreted because the cross-section has no natural observation order.
+
+Excluding all eight Cook-flagged observations produced PM2.5 coefficient = 0.0398, HC3 SE = 0.0200, p = 0.0463, 95% CI [0.0007, 0.0790], N = 181. This is reported only as an influence sensitivity check.
+
+For scale, a 10 µg/m³ difference corresponds to -1.40 years (95% CI [-2.66, -0.13]) in Model 1 and +0.09 years (95% CI [-0.44, +0.63]) in Model 3. These are fitted cross-sectional contrasts, not causal changes.
 
 ## 4. Interpretation
 
