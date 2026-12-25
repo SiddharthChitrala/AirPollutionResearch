@@ -1,0 +1,7 @@
+Variable,Available,Missing,Total,Coverage_percent
+pm25,200,0,200,100.0
+life_expectancy,200,0,200,100.0
+gdp_per_capita,196,4,200,98.0
+health_expenditure_pct_gdp,192,8,200,96.0
+secondary_enrolment,138,62,200,69.0
+urban_population_pct,200,0,200,100.0

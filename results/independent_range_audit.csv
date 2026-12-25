@@ -1,0 +1,7 @@
+Variable,Minimum,Maximum,Below_lower_bound,Above_upper_bound,Screening_flags
+pm25,1.84640110547822,99.8585340961987,0,0,0
+life_expectancy,31.53,86.151,0,0,0
+gdp_per_capita,234.31061590725,197142.548551394,0,0,0
+health_expenditure_pct_gdp,2.12712646,22.22294044,0,0,0
+secondary_enrolment,20.19288,156.63538,0,0,0
+urban_population_pct,13.9278267446947,100.0,0,0,0
