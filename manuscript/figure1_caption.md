@@ -1,0 +1,3 @@
+**Figure 1. Association between ambient PM2.5 exposure and life expectancy at birth across countries/economies, 2019.**
+
+Each point represents one country/economy (N = 189). The horizontal axis shows population-weighted ambient PM2.5 exposure (µg/m³), and the vertical axis shows life expectancy at birth (years). The solid line represents the unadjusted ordinary least squares linear trend. India and the United Kingdom are highlighted for reference. The Pearson correlation was −0.255. This figure is descriptive and does not establish a causal relationship.

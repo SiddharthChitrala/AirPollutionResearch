@@ -1,4 +1,4 @@
-# Data Provenance and Preparation
+﻿# Data Provenance and Preparation
 
 ## 1. Study Details
 
@@ -174,17 +174,24 @@ The audit performed the following checks:
 
 The final analysis sample contained no missing values in the variables required for the extended regression models.
 
-### 7.2 Variable ranges
+### 7.2 Verified variable ranges
 
-| Variable | Minimum | Maximum |
-|---|---:|---:|
-| Life expectancy (years) | 31.5300 | 86.1510 |
-| PM2.5 (µg/m³) | 3.7824 | 99.8585 |
-| Log GDP per capita | 5.4566 | 12.1917 |
-| Health expenditure (% GDP) | 2.1271 | 22.2229 |
-| Urban population (%) | 13.9278 | 100.0000 |
+The following minimum and maximum values were independently recalculated from the 200-observation research dataset (`results/independent_research_dataset.csv`).
 
-These ranges were checked to identify potential data-quality issues and unusual observations. They do not, by themselves, establish that every value is scientifically valid.
+| Variable | Minimum | Economy | Maximum | Economy |
+|---|---:|---|---:|---|
+| PM2.5 (µg/m³) | 1.846401 | Greenland | 99.858534 | Qatar |
+| Life expectancy (years) | 31.530 | Central African Republic | 86.151 | Monaco |
+| GDP per capita (current US$) | 234.31 | Burundi | 197,142.55 | Monaco |
+| Health expenditure (% GDP) | 2.127126 | Bangladesh | 22.222940 | Tuvalu |
+| Secondary enrolment (%) | 20.192880 | Chad | 156.635380 | Belgium |
+| Urban population (%) | 13.927827 | Papua New Guinea | 100.000000 | Bahrain |
+
+GDP per capita was transformed using the natural logarithm for regression analysis. The ranges above report the original GDP per capita values, not the transformed values.
+
+The gross secondary enrolment ratio can exceed 100% because it includes enrolled students regardless of age. An urban population value of 100% is also possible under the national urban classification.
+
+These numerical checks identify observed ranges and potential unusual values; they do not independently establish the scientific accuracy of every observation.
 
 ### 7.3 India and United Kingdom verification
 
@@ -214,41 +221,41 @@ The research project uses the following directory structure:
 
 ```text
 AirPollutionResearch/
-│
-├── data/
-│   ├── raw/
-│   │   ├── World Bank original downloads
-│   │   ├── gdp_per_capita_worldbank_2019.csv
-│   │   └── additional_variables_2019.csv
-│   │
-│   └── processed/
-│       ├── air_pollution_life_expectancy_2019.csv
-│       └── air_pollution_life_expectancy_gdp_2019.csv
-│
-├── figures/
-│   ├── figure1_pm25_life_expectancy.png
-│   └── figure1_pm25_life_expectancy.pdf
-│
-├── results/
-│   ├── table1_descriptive_statistics.csv
-│   ├── table2_correlations.csv
-│   ├── table3_regression_results.csv
-│   ├── table3_model_summary.csv
-│   ├── table4_influence_sensitivity.csv
-│   └── data_quality_audit.txt
-│
-├── src/
-│   ├── prepare_dataset.py
-│   ├── regression_analysis.py
-│   ├── extended_regression.py
-│   ├── final_model_validation.py
-│   ├── extended_influence_sensitivity.py
-│   ├── create_figure1.py
-│   ├── create_research_tables.py
-│   └── data_quality_audit.py
-│
-└── manuscript/
-    └── data_provenance.md
+â”‚
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”‚   â”œâ”€â”€ World Bank original downloads
+â”‚   â”‚   â”œâ”€â”€ gdp_per_capita_worldbank_2019.csv
+â”‚   â”‚   â””â”€â”€ additional_variables_2019.csv
+â”‚   â”‚
+â”‚   â””â”€â”€ processed/
+â”‚       â”œâ”€â”€ air_pollution_life_expectancy_2019.csv
+â”‚       â””â”€â”€ air_pollution_life_expectancy_gdp_2019.csv
+â”‚
+â”œâ”€â”€ figures/
+â”‚   â”œâ”€â”€ figure1_pm25_life_expectancy.png
+â”‚   â””â”€â”€ figure1_pm25_life_expectancy.pdf
+â”‚
+â”œâ”€â”€ results/
+â”‚   â”œâ”€â”€ table1_descriptive_statistics.csv
+â”‚   â”œâ”€â”€ table2_correlations.csv
+â”‚   â”œâ”€â”€ table3_regression_results.csv
+â”‚   â”œâ”€â”€ table3_model_summary.csv
+â”‚   â”œâ”€â”€ table4_influence_sensitivity.csv
+â”‚   â””â”€â”€ data_quality_audit.txt
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ prepare_dataset.py
+â”‚   â”œâ”€â”€ regression_analysis.py
+â”‚   â”œâ”€â”€ extended_regression.py
+â”‚   â”œâ”€â”€ final_model_validation.py
+â”‚   â”œâ”€â”€ extended_influence_sensitivity.py
+â”‚   â”œâ”€â”€ create_figure1.py
+â”‚   â”œâ”€â”€ create_research_tables.py
+â”‚   â””â”€â”€ data_quality_audit.py
+â”‚
+â””â”€â”€ manuscript/
+    â””â”€â”€ data_provenance.md
 ```
 ## 8.1 Verification of Original Downloaded Source Files
 
@@ -279,7 +286,7 @@ The downloaded indicator metadata identifies:
 - Metadata source access date recorded in the file: 2026-04-03.
 - Source organisation: Institute for Health Metrics and Evaluation (IHME).
 
-The underlying estimates cover 1990–2023 and use population-weighted ambient PM2.5 exposure estimates.
+The underlying estimates cover 1990â€“2023 and use population-weighted ambient PM2.5 exposure estimates.
 
 ### Life expectancy source verification
 
