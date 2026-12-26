@@ -46,3 +46,8 @@ The PM2.5 WDI metadata cites Global Burden of Disease Study 2023 estimates publi
 Historical audit context is documented in [`manuscript/project_audit_report.md`](manuscript/project_audit_report.md) and [`manuscript/final_project_verification_report.md`](manuscript/final_project_verification_report.md); both are dated reports and are not the current status after later fixes. The pre-audit SHA-256 manifest is [`results/pre_audit_sha256.csv`](results/pre_audit_sha256.csv).
 
 The scripts [`src/download_gdp.py`](src/download_gdp.py), [`src/download_additional_variables.py`](src/download_additional_variables.py) and [`src/download_indicator_metadata.py`](src/download_indicator_metadata.py) use the network and can overwrite local raw files; they are intentionally excluded from the reproducible local pipeline.
+## Preprint
+
+Chitrala, S. S. K. (2026). *Ambient fine particulate matter and life expectancy across 200 countries and economies in 2019: a cross-sectional ecological study*. Zenodo. https://doi.org/10.5281/zenodo.25667094
+
+This preprint has not been peer reviewed.
