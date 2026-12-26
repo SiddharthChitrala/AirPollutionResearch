@@ -20,6 +20,8 @@ This model had an R² of 0.6750 and an adjusted R² of 0.6715.
 
 In the extended model, which additionally included health expenditure as a percentage of GDP and urban population as a percentage of the total population, the PM2.5 coefficient was 0.0093 years per 1 µg/m³ (HC3 robust SE = 0.0272; p = 0.7333; 95% CI: -0.0440 to 0.0626). The interval includes both negative and positive associations and is too wide to rule out modest associations in either direction.
 
+After excluding Central African Republic, the PM2.5 coefficient was -0.1281 in Model 1 (N = 188; HC3 robust SE = 0.0614; p = 0.0369; 95% CI: -0.2485 to -0.0078), 0.0233 in Model 2 (N = 188; HC3 robust SE = 0.0234; p = 0.3203; 95% CI: -0.0226 to 0.0692), and 0.0163 in Model 3 (N = 188; HC3 robust SE = 0.0268; p = 0.5434; 95% CI: -0.0362 to 0.0688).
+
 The extended model had an R² of 0.6774, an adjusted R² of 0.6704, and an AIC of 1119.23. The GDP-adjusted model had AIC 1116.62. Adding health expenditure and urban population increased R² by 0.0024, decreased adjusted R² by 0.0011, and increased AIC by 2.61. These fit statistics are descriptive comparisons, not a basis for selecting a model as causal or for selecting the PM2.5 result by significance.
 
 ## 4.4 Model diagnostics and influential observations

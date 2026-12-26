@@ -84,7 +84,6 @@ ax.plot(
 # Highlight India, the United Kingdom, and Central African Republic
 highlights = [
     ("IND", "India", (8, 8)),
-    ("GBR", "United Kingdom", (20, -55)),
     ("CAF", "Central African Republic", (8, 8)),
 ]
 for code, label, offset in highlights:
@@ -102,6 +101,28 @@ for code, label, offset in highlights:
             textcoords="offset points",
             fontsize=10
         )
+
+# Place the United Kingdom label at data position (28, 86) and arrow to its marker.
+uk = data[data["country_code"] == "GBR"]
+if not uk.empty:
+    uk_x = uk["pm25"].iloc[0]
+    uk_y = uk["life_expectancy"].iloc[0]
+    ax.scatter(uk_x, uk_y, s=100, marker="D", zorder=5)
+    ax.annotate(
+        "United Kingdom",
+        xy=(uk_x, uk_y),
+        xytext=(28, 86),
+        textcoords="data",
+        arrowprops={
+            "arrowstyle": "-",
+            "color": "0.35",
+            "linewidth": 0.8,
+            "shrinkA": 2,
+            "shrinkB": 2,
+        },
+        fontsize=10,
+        zorder=6,
+    )
 
 # -----------------------------------------
 # 4. Add labels and title

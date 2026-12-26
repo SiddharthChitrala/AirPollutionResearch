@@ -1,5 +1,7 @@
 # Complete Project Audit and Execution Report
 
+> **Historical report:** This document records the 2026-12-25 audit and is not current status. Since this audit, the repository moved superseded scripts and old outputs to `legacy/`, revised the 189-record and Central African Republic reporting, updated the 189-record figures and labels, added the deliverable bibliography and build reproducibility fixes, and added this current documentation/testing pass.
+
 **Project:** Association Between Ambient PM2.5 Air Pollution and Life Expectancy Across Countries and Economies in 2019  
 **Audit date:** 2026-12-25  
 **Project root:** `D:\Projects\AirPollutionResearch`  

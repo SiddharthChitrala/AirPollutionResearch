@@ -1,5 +1,7 @@
 # Final Independent Project Verification Report
 
+> **Historical report:** This document records the 2026-12-25 verification and is not current status. Since this verification, superseded files were moved to `legacy/`, Central African Republic sensitivity was added to the results and limitations, 189-record plots and labels were updated, the UK label was repositioned, the deliverables bibliography and figure paths were fixed, and these current documentation/testing changes were made.
+
 **Project:** Association Between Ambient PM2.5 Air Pollution and Life Expectancy Across Countries and Economies in 2019  
 **Verification date:** 2026-12-25  
 **Project root:** `D:\Projects\AirPollutionResearch`  

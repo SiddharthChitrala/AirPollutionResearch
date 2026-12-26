@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,makecell,float,microtype}
+\setlength{\emergencystretch}{3em}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -169,7 +170,7 @@ AIC & 1314.40 & 1116.62 & 1119.23 \\
 Log GDP per capita was positively associated with life expectancy in both adjusted models. In model~\ref{eq:m3}, a doubling of GDP per capita corresponded to 3.14 more years of life expectancy, holding the other variables constant. The coefficients for health expenditure and urban population were not distinguishable from zero. Adding these two variables changed $R^2$ very little and did not improve the AIC (joint robust Wald test, $p$=0.539).
 
 \subsection{Diagnostics and sensitivity analyses}
-The largest VIF was 2.27. The Breusch--Pagan ($p$=0.085) and RESET ($p$=0.514) tests did not reject at the 5\% level, which does not prove that the assumptions hold. Residuals were strongly non-normal (Jarque--Bera $p<$0.001; Figure~\ref{fig:resid}). Eight observations exceeded the Cook's distance threshold of $4/n$ and 15 exceeded the leverage threshold of $2k/n$. Table~\ref{tab:sens} shows that the estimate stayed positive under each exclusion, and its interval excluded zero only when all Cook-flagged records were removed. The Central African Republic has an unusually low life expectancy in the source series; excluding it gave a coefficient of 0.0163 ($p$=0.543).
+The largest VIF was 2.27. The Breusch--Pagan ($p$=0.085) and RESET ($p$=0.514) tests did not reject at the 5\% level, which does not prove that the assumptions hold. Residuals were strongly non-normal (Jarque--Bera $p<$0.001; Figure~\ref{fig:resid}). Eight observations exceeded the Cook's distance threshold of $4/n$ and 15 exceeded the leverage threshold of $2k/n$. Table~\ref{tab:sens} shows that the estimate stayed positive under each exclusion, and its interval excluded zero only when all Cook-flagged records were removed. Central African Republic has life expectancy 31.5 years in 2019, 52.3 in 2018 and 50.6 in 2020. It was retained in the main 189-record models. Excluding it gave PM2.5 coefficients of -0.1281 (HC3 SE 0.0614; $p$=0.0369; N=188) in Model 1, 0.0233 (SE 0.0234; $p$=0.3203) in Model 2 and 0.0163 (SE 0.0268; $p$=0.543) in Model 3.
 
 A squared \pm{} term added to model~\ref{eq:m3} gave no clear evidence of a curved relationship ($p$=0.376).
 
@@ -210,7 +211,7 @@ The results show that cross-country comparisons of pollution and health depend h
 The study covers a large number of economies, uses public data, compares nested models on a common sample and reports sensitivity analyses, including the one result whose interval excluded zero.
 
 \subsection{Limitations}
-The design is ecological and cross-sectional, so results cannot be applied to individuals or interpreted causally~\citep{morgenstern1995}. Smoking, age structure, sanitation, disease burden and conflict were not included. Complete-case analysis may introduce selection bias. National averages hide variation within countries. Spatial and regional dependence was not modelled, and residual non-normality and influential observations limit confidence in the estimates.
+The design is ecological and cross-sectional, so results cannot be applied to individuals or interpreted causally~\citep{morgenstern1995}. Smoking, age structure, sanitation, disease burden and conflict were not included. Complete-case analysis may introduce selection bias. Central African Republic was retained despite its unusually low 2019 life expectancy and examined in sensitivity analyses. National averages hide variation within countries. Spatial and regional dependence was not modelled, and residual non-normality and influential observations limit confidence in the estimates.
 
 \section{Conclusion}
 In 2019, the negative cross-economy association between ambient \pm{} and life expectancy was attenuated to near zero after adjustment for GDP per capita. Studies with repeated years, richer confounder data and attention to spatial dependence are needed.
