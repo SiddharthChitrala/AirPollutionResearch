@@ -65,6 +65,7 @@ sns.histplot(
 )
 
 plt.title("Distribution of PM2.5 Exposure Across Economies (2019)")
+plt.text(0.98, 0.95, f"N = {len(df)}", transform=plt.gca().transAxes, ha="right", va="top")
 plt.xlabel("PM2.5 exposure (micrograms per cubic metre)")
 plt.ylabel("Number of economies")
 
@@ -91,6 +92,7 @@ sns.histplot(
 )
 
 plt.title("Distribution of Life Expectancy Across Economies (2019)")
+plt.text(0.98, 0.95, f"N = {len(df)}", transform=plt.gca().transAxes, ha="right", va="top")
 plt.xlabel("Life expectancy at birth (years)")
 plt.ylabel("Number of economies")
 
@@ -119,6 +121,7 @@ sns.regplot(
 )
 
 plt.title("PM2.5 Exposure and Life Expectancy Across Economies (2019)")
+plt.text(0.98, 0.95, f"N = {len(df)}", transform=plt.gca().transAxes, ha="right", va="top")
 plt.xlabel("PM2.5 exposure (micrograms per cubic metre)")
 plt.ylabel("Life expectancy at birth (years)")
 

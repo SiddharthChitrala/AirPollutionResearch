@@ -1,0 +1,3 @@
+data/raw/** linguist-generated=true
+data/processed/** linguist-generated=true
+*.csv text eol=lf

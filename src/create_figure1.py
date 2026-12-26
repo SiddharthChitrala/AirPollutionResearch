@@ -84,7 +84,7 @@ ax.plot(
 # Highlight India, the United Kingdom, and Central African Republic
 highlights = [
     ("IND", "India", (8, 8)),
-    ("GBR", "United Kingdom", (-65, -32)),
+    ("GBR", "United Kingdom", (20, -55)),
     ("CAF", "Central African Republic", (8, 8)),
 ]
 for code, label, offset in highlights:

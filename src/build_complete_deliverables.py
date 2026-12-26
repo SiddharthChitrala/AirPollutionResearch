@@ -473,6 +473,13 @@ def main():
     (DELIVERABLES / "tables").mkdir(parents=True, exist_ok=True)
     (DELIVERABLES / "manuscript_drafts").mkdir(parents=True, exist_ok=True)
 
+    for obsolete_copy in (
+        DELIVERABLES / "figures" / "07_regression_residuals.png",
+        DELIVERABLES / "figures" / "08_regression_residual_distribution.png",
+    ):
+        if obsolete_copy.exists():
+            obsolete_copy.unlink()
+
     figure_order = [
         "figure1_pm25_life_expectancy.png",
         "figure1_pm25_life_expectancy.pdf",
@@ -480,8 +487,6 @@ def main():
         "life_expectancy_distribution.png",
         "pm25_life_expectancy_scatter.png",
         "extended_model_residual_diagnostics.png",
-        "regression_residuals.png",
-        "regression_residual_distribution.png",
         "cooks_distance.png",
     ]
     for index, name in enumerate(figure_order, 1):
@@ -549,7 +554,7 @@ def main():
         "Ordered folders:",
         "- manuscript_drafts/: ordered source Markdown drafts",
         "- tables/: ordered publication/current tables",
-        "- figures/: ordered publication/diagnostic figures",
+        "- figures/: ordered publication/diagnostic figures (the old 196-record residual and distribution copies are excluded)",
         "",
         "The notebook reproduces core analyses from retained project files.",
         "The folder copies preserve original files and do not delete source outputs.",

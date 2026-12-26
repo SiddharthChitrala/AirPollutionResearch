@@ -11,7 +11,7 @@ Consolidated manuscript:
 Ordered folders:
 - manuscript_drafts/: ordered source Markdown drafts
 - tables/: ordered publication/current tables
-- figures/: ordered publication/diagnostic figures
+- figures/: ordered publication/diagnostic figures (the old 196-record residual and distribution copies are excluded)
 
 The notebook reproduces core analyses from retained project files.
 The folder copies preserve original files and do not delete source outputs.
