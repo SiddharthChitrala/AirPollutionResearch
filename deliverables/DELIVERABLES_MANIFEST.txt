@@ -6,7 +6,7 @@ Primary monolithic notebook:
 
 Consolidated manuscript:
 - AirPollutionResearch_consolidated.md
-- AirPollutionResearch_research_manuscript.tex
+- main_final.tex
 
 Ordered folders:
 - manuscript_drafts/: ordered source Markdown drafts
