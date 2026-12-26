@@ -81,8 +81,13 @@ ax.plot(
     label="Unadjusted linear trend"
 )
 
-# Highlight India and UK
-for code, label in [("IND", "India"), ("GBR", "United Kingdom")]:
+# Highlight India, the United Kingdom, and Central African Republic
+highlights = [
+    ("IND", "India", (8, 8)),
+    ("GBR", "United Kingdom", (-65, -32)),
+    ("CAF", "Central African Republic", (8, 8)),
+]
+for code, label, offset in highlights:
     country = data[data["country_code"] == code]
 
     if not country.empty:
@@ -93,7 +98,7 @@ for code, label in [("IND", "India"), ("GBR", "United Kingdom")]:
         ax.annotate(
             label,
             (x, y),
-            xytext=(8, 8),
+            xytext=offset,
             textcoords="offset points",
             fontsize=10
         )

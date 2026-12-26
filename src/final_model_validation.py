@@ -262,10 +262,25 @@ axes[0].scatter(
     alpha=0.7
 )
 
+car = analysis.loc[analysis["country_code"] == "CAF"]
+if not car.empty:
+    car_index = car.index[0]
+    car_position = analysis.index.get_loc(car_index)
+    axes[0].annotate(
+        "Central African Republic",
+        (
+            ols_model.fittedvalues.iloc[car_position],
+            ols_model.resid.iloc[car_position],
+        ),
+        xytext=(8, 8),
+        textcoords="offset points",
+        fontsize=9,
+    )
+
 axes[0].axhline(0, linestyle="--")
 axes[0].set_xlabel("Fitted life expectancy")
 axes[0].set_ylabel("Residual")
-axes[0].set_title("Residuals versus fitted values")
+axes[0].set_title("Residuals versus fitted values (N=189)")
 
 # Residual histogram
 axes[1].hist(
@@ -286,6 +301,48 @@ plt.savefig(
     bbox_inches="tight"
 )
 
+plt.close()
+
+# Cook's distance plot
+diagnostic_codes = diagnostics[["country_code", "country"]].copy()
+diagnostic_codes["cooks_distance"] = influence.cooks_distance[0]
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(
+    range(1, len(diagnostic_codes) + 1),
+    diagnostic_codes["cooks_distance"],
+    alpha=0.7,
+)
+ax.axhline(
+    cooks_threshold,
+    linestyle="--",
+    color="black",
+    linewidth=1,
+    label=f"Cook threshold = {cooks_threshold:.4f}",
+)
+ax.set_xlabel("Observation")
+ax.set_ylabel("Cook's distance")
+ax.set_title("Cook's Distance for the Extended Model (N=189)")
+
+for _, row in diagnostic_codes[
+    diagnostic_codes["cooks_distance"] > cooks_threshold
+].iterrows():
+    position = diagnostic_codes.index.get_loc(row.name) + 1
+    ax.annotate(
+        "Central African Republic" if row["country_code"] == "CAF" else row["country_code"],
+        (position, row["cooks_distance"]),
+        xytext=(4, 4),
+        textcoords="offset points",
+        fontsize=8,
+    )
+
+ax.legend()
+plt.tight_layout()
+plt.savefig(
+    "figures/cooks_distance.png",
+    dpi=300,
+    bbox_inches="tight",
+)
 plt.close()
 
 print("\nSaved:")

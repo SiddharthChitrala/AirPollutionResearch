@@ -366,9 +366,11 @@ def build_latex():
 \usepackage{hyperref}
 \usepackage{longtable}
 \usepackage{float}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
 \title{Association Between Ambient PM2.5 Air Pollution and Life Expectancy Across Countries and Economies in 2019}
-\author{[Author Name]}
-\date{[Manuscript date]}
+\author{TODO}
+\date{TODO}
 
 \begin{document}
 \maketitle
@@ -384,7 +386,7 @@ The unit of analysis is the World Bank country/economy record. The study is ecol
 
 \section{Methods}
 \subsection{Study design and data}
-The study uses 2019 observations from the World Bank World Development Indicators (WDI) and World Bank country metadata. Indicators are PM2.5 exposure (EN.ATM.PM25.MC.M3), life expectancy (SP.DYN.LE00.IN), GDP per capita (NY.GDP.PCAP.CD), current health expenditure (SH.XPD.CHEX.GD.ZS), secondary enrolment (SE.SEC.ENRR), and urban population (SP.URB.TOTL.IN.ZS).
+The study uses 2019 observations from the World Bank World Development Indicators (WDI) and World Bank country metadata~\cite{worldbank,wbdict}. Indicators are PM2.5 exposure (EN.ATM.PM25.MC.M3), life expectancy (SP.DYN.LE00.IN), GDP per capita (NY.GDP.PCAP.CD), current health expenditure (SH.XPD.CHEX.GD.ZS), secondary enrolment (SE.SEC.ENRR), and urban population (SP.URB.TOTL.IN.ZS). The PM2.5 exposure estimates are associated with GBD 2023/IHME source documentation~\cite{ihmegbd}.
 
 \subsection{Sample and missing data}
 The core sample contains 200 World Bank economy records. GDP, health expenditure, secondary enrolment and urban population have 196, 192, 138 and 200 available records, respectively. The main three models use a common complete-case sample of 189 records. Eleven records are excluded because GDP or health-expenditure values are missing. Secondary enrolment is not included in the main models because of lower coverage.
@@ -394,12 +396,12 @@ Ordinary least squares regression estimated three specifications: PM2.5 alone; P
 
 \section{Results}
 \subsection{Descriptive results}
-Mean PM2.5 exposure was 21.78 $\mu g/m^3$ (SD 14.75). PM2.5 ranged from 1.846401105 in Greenland to 99.858534096 in Qatar.
+Mean PM2.5 exposure was 21.78 $\mu g/m^3$ (SD 14.75) for N=200 records. PM2.5 ranged from 1.846401105 in Greenland to 99.858534096 in Qatar. The Pearson correlation was -0.275 and the Spearman correlation was -0.377 across all 200 records.
 
 \subsection{Regression results}
 \begin{table}[H]
 \centering
-\begin{tabular}{lrrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}
 \toprule
 Model & PM2.5 coefficient & HC3 SE & $p$ & 95\% CI & $R^2$ & N \\
 \midrule
@@ -407,7 +409,7 @@ PM2.5 only & -0.1398 & 0.0645 & 0.0303 & [-0.2663, -0.0133] & 0.0648 & 189 \\
 PM2.5 + log GDP & 0.0201 & 0.0235 & 0.3924 & [-0.0260, 0.0662] & 0.6750 & 189 \\
 Extended & 0.0093 & 0.0272 & 0.7333 & [-0.0440, 0.0626] & 0.6774 & 189 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Primary ordinary least squares regression results.}
 \end{table}
 
@@ -420,7 +422,24 @@ The unadjusted association was negative and statistically significant. It was su
 \end{figure}
 
 \subsection{Diagnostics}
-Breusch--Pagan LM $p=0.0850$ and Ramsey RESET $p=0.5135$ did not reject their respective null hypotheses at 0.05; they do not prove assumptions. Residuals were strongly non-normal (Jarque--Bera $p\approx6.49\times10^{-205}$). Cook's-distance and leverage screens identified 8 and 15 observations, respectively. Excluding all Cook-flagged observations changed the extended PM2.5 coefficient to 0.0398 (HC3 SE 0.0200, $p=0.0463$, N=181); this sensitivity result was not substituted for the primary estimate.
+Breusch--Pagan LM $p=0.0850$ and Ramsey RESET $p=0.5135$ did not reject their respective null hypotheses at 0.05; they do not prove assumptions. The Spearman correlation was -0.358 in the 189-record regression sample. VIF values were 1.3801 for PM2.5, 2.2658 for log GDP, 1.2682 for health expenditure and 2.0764 for urban population. Residuals were strongly non-normal (Jarque--Bera $p\approx6.49\times10^{-205}$). Cook's-distance and leverage screens identified 8 and 15 observations, respectively.
+
+Central African Republic had 31.5 years of life expectancy in 2019, 52.3 in 2018 and 50.6 in 2020. It was retained in the primary 189-record models. Excluding it changed each PM2.5 coefficient as shown below:
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Model & With CAR & Without CAR & SE without CAR & $p$ without CAR \\
+\midrule
+PM2.5 only & -0.1398 & -0.1281 & 0.0614 & 0.0369 \\
+PM2.5 + log GDP & 0.0201 & 0.0233 & 0.0234 & 0.3203 \\
+Extended & 0.0093 & 0.0163 & 0.0268 & 0.5434 \\
+\bottomrule
+\end{tabular}}
+\caption{Central African Republic sensitivity across the three models (N=189 with it included; N=188 after exclusion).}
+\end{table}
+
+Excluding all Cook-flagged observations changed the extended PM2.5 coefficient to 0.0398 (HC3 SE 0.0200, $p=0.0463$, N=181); this sensitivity result was not substituted for the primary estimate.
 
 \section{Discussion}
 The negative unadjusted association is sensitive to adjustment for GDP and becomes small and non-significant after adjustment. This pattern is compatible with substantial socioeconomic differences among economies, but it does not demonstrate that air pollution has no relationship with life expectancy or that a particular covariate is a valid adjustment set.
@@ -429,7 +448,7 @@ The negative unadjusted association is sensitive to adjustment for GDP and becom
 Strengths include broad geographical coverage, retained raw/processed files, independent data audits, a common regression sample, HC3 inference and influence sensitivity.
 
 \subsection{Limitations}
-Limitations include cross-sectional ecological design, residual confounding, missing covariate data, possible selection bias, measurement/modelled exposure, residual non-normality, influential observations and possible cross-economy dependence. Cross-sectional association cannot establish temporal or individual-level relationships or causation.
+Limitations include cross-sectional ecological design, residual confounding, missing covariate data, possible selection bias, measurement/modelled exposure, residual non-normality, influential observations and possible cross-economy dependence. Central African Republic was retained despite its unusually low 2019 life expectancy and examined in sensitivity analyses. Cross-sectional association cannot establish temporal or individual-level relationships or causation.
 
 \section{Conclusion}
 Across 189 World Bank economy observations in 2019, PM2.5 had a negative unadjusted association with life expectancy that was attenuated after adjustment for GDP and remained non-significant in the extended model. The findings require cautious observational interpretation.

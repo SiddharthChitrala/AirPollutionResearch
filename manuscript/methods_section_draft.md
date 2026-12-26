@@ -33,7 +33,7 @@ Records were not automatically removed because of extreme values or influence-di
 
 ## 3.4 Data preparation and quality assurance
 
-The downloaded World Bank CSV files were imported into Python using pandas. The files were processed to extract the 2019 observations and retain the economy codes and names required for merging.
+The downloaded World Bank CSV files were imported into Python using pandas. Some indicators came from the World Bank API, and all files were processed to extract the 2019 observations and retain the economy codes and names required for merging.
 
 Datasets were merged using the World Bank economy code as the identifier. This approach allowed records to be matched consistently across indicators.
 
@@ -101,6 +101,4 @@ The project maintains separate directories for raw data, processed datasets, ana
 
 Python scripts used for data preparation, independent quality assurance, model estimation, replication and diagnostics are retained in the `src/` directory. Generated datasets, tables and diagnostic outputs are stored in `data/processed/`, `results/` and `figures/`.
 
-The project also uses Git for version control.
-
-Before publication, the exact Python and package versions, data retrieval date and complete execution instructions should be recorded to support independent reproduction.
+The project also uses Git for version control. Package dependencies, source files and generated outputs are retained so that the 2019 analysis can be reproduced from the project workspace.

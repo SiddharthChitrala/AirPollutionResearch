@@ -2,7 +2,7 @@
 
 ## 5.1 Principal findings
 
-This study examined the cross-sectional association between ambient fine particulate matter (PM2.5) exposure and life expectancy across 200 World Bank economy records in 2019. The unadjusted analysis identified a statistically significant negative association between PM2.5 exposure and life expectancy. However, the estimated association became smaller and statistically non-significant after adjustment for GDP per capita.
+This study examined the cross-sectional association between ambient fine particulate matter (PM2.5) exposure and life expectancy across 189 World Bank economy records in the common complete-case sample for 2019. The unadjusted analysis identified a statistically significant negative association between PM2.5 exposure and life expectancy. However, the estimated association became smaller and statistically non-significant after adjustment for GDP per capita.
 
 In the extended model, which additionally included health expenditure and urban population, the PM2.5 coefficient remained close to zero and statistically non-significant. These findings suggest that the observed unadjusted relationship was substantially attenuated after accounting for differences in economic development and other country-level characteristics included in the models.
 
@@ -18,7 +18,7 @@ However, the disappearance of a statistically significant PM2.5 coefficient afte
 
 The Breusch–Pagan and Ramsey RESET tests did not reject their null hypotheses at the 5% level, but these results do not prove constant variance or correct functional form. The residuals were strongly non-normal by the Jarque–Bera test and included a large negative residual; HC3 standard errors address heteroscedasticity in the covariance estimate but do not cure misspecification or influential observations.
 
-Eight records exceeded the heuristic Cook's-distance threshold and 15 exceeded the leverage screen. None was automatically removed. Excluding all Cook-flagged records changed the PM2.5 estimate from +0.0093 (p = 0.733) to +0.0398 (p = 0.046; N = 181). This sensitivity, including the borderline p-value, warrants emphasis and is not a reason to select the reduced-sample estimate. The 189-case full-sample models remain the reference, with all sensitivity results disclosed.
+Eight records exceeded the heuristic Cook's-distance threshold and 15 exceeded the leverage screen. None was automatically removed. Central African Republic had 31.5 years of life expectancy in 2019 (52.3 in 2018 and 50.6 in 2020) and was retained in the main models. Excluding Central African Republic gave a coefficient of 0.0163 (p = 0.543) in the extended model, compared with 0.0093 (p = 0.733) with it included. Excluding all Cook-flagged records changed the PM2.5 estimate from +0.0093 (p = 0.733) to +0.0398 (p = 0.046; N = 181). This sensitivity, including the borderline p-value, warrants emphasis and is not a reason to select the reduced-sample estimate. The 189-case full-sample models remain the reference, with all sensitivity results disclosed.
 
 ## 5.4 Strengths of the study
 
@@ -38,7 +38,7 @@ Third, the analysis may be affected by residual confounding. Factors such as age
 
 Fourth, some indicators had incomplete coverage. Secondary school enrolment was available for only 138 of the 200 records, so it was not included in the extended regression model. The extended model therefore does not account for every socioeconomic factor originally considered.
 
-Fifth, complete-case analysis reduces the extended-model sample to 189 observations. If records with missing values differ systematically from those with complete data, the estimates may be affected by selection bias.
+Fifth, complete-case analysis reduces the extended-model sample to 189 observations. If records with missing values differ systematically from those with complete data, the estimates may be affected by selection bias. Central African Republic is retained in the main models despite its unusually low 2019 life expectancy of 31.5 years (52.3 in 2018 and 50.6 in 2020); this observation was therefore examined in model sensitivity analyses rather than excluded automatically.
 
 Finally, the analysis relies on published country-level indicators. Differences in measurement methods, estimation procedures and data availability across economies may affect comparability.
 

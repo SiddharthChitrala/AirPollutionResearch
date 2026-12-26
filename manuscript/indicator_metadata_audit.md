@@ -1,6 +1,6 @@
 # Indicator Metadata Audit
 
-Audit date: 2026-12-25
+Audit date: 2026-12-26
 
 Original sample size: 200
 
