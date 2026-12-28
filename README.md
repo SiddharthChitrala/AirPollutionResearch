@@ -1,51 +1,96 @@
 # PM2.5 and Life Expectancy Research (2019)
 
-This repository contains a cross-sectional, observational analysis of the country/economy-level association between ambient PM2.5 exposure and life expectancy in 2019. The 200 records are World Bank country/economy observations and should not be described as 200 sovereign countries. Associations are not causal effects.
+A cross-sectional, observational analysis of the association between ambient PM2.5 exposure and life expectancy across World Bank countries and economies in 2019.
 
-## Reproduce from retained local files
+The dataset has 200 records. These are countries and economies, not 200 sovereign countries. The results are associations, not causal effects.
 
-### Windows
-```powershell
-py -3.15 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python src\run_research_pipeline.py
-python src\build_complete_deliverables.py
-pytest
+## Key results
+
+Outcome: life expectancy (years). All three OLS models use the same 189 complete cases, with HC3 robust standard errors.
+
+| Model | Predictors | PM2.5 coefficient (95% CI) | R² |
+|---|---|---|---|
+| 1 | PM2.5 | -0.1398 (-0.2663, -0.0133) | 0.065 |
+| 2 | PM2.5, log GDP per capita | 0.0201 (-0.0260, 0.0662) | 0.675 |
+| 3 | Model 2 + health expenditure, urban population | 0.0093 (-0.0440, 0.0626) | 0.677 |
+
+The negative association in Model 1 is not present after adjusting for GDP per capita.
+
+## Getting started
+
+You need Git and Python 3.
+
+```bash
+git clone https://github.com/SiddharthChitrala/AirPollutionResearch.git
+cd AirPollutionResearch
 ```
 
-### Linux
+Create and activate a virtual environment.
+
+Windows (PowerShell):
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+## Reproduce the analysis
+
+```bash
 python -m pip install -r requirements.txt
 python src/run_research_pipeline.py
 python src/build_complete_deliverables.py
 pytest
 ```
 
-The build command is `python src/build_complete_deliverables.py`. The pipeline rebuilds the processed core and GDP datasets from the retained local files, then runs data-quality and metadata audits, consistency checks, descriptive/correlation analyses, common-sample regression models, diagnostics, sensitivity analyses, tables and figures. It does not download or overwrite raw files. It checks that required outputs exist and are non-empty.
+- `run_research_pipeline.py` rebuilds the processed datasets from the retained raw files, runs the audits, models and diagnostics, and creates the tables and figures. It overwrites earlier outputs but does not download or change raw data.
+- `build_complete_deliverables.py` creates the files in `deliverables/`.
+- `pytest` checks the sample sizes and the PM2.5 coefficients.
 
-The three reported OLS models use a common complete-case sample (N = 189). PM2.5 is measured in µg/m³, life expectancy in years, GDP per capita in current US dollars per person, health expenditure as % GDP, and urban population as % of the total population. Secondary enrolment coverage is 138/200, so it is not included in the main model hierarchy; only 136 records are complete for a model requiring it alongside all other covariates.
+## Data
 
-## Project map
+The data are World Development Indicators (World Bank) for 2019.
 
-- [`data/raw/`](data/raw/): retained WDI exports, source metadata and 2019 indicator files.
-- [`data/processed/`](data/processed/): derived core and GDP-merged research datasets.
-- [`src/`](src/): preparation, audit, analysis, validation and figure/table scripts.
-- [`results/`](results/): machine-readable results and audit records.
-- [`figures/`](figures/): generated exploratory and publication figures.
-- [`manuscript/`](manuscript/): methods, results, provenance and other manuscript drafts.
-- [`deliverables/`](deliverables/): consolidated Markdown, notebook and LaTeX deliverables.
-- [`legacy/`](legacy/): retained superseded scripts and outputs.
+| Variable | Unit |
+|---|---|
+| PM2.5 exposure | µg/m³ |
+| Life expectancy | years |
+| GDP per capita | current US$ |
+| Health expenditure | % of GDP |
+| Urban population | % of total population |
+
+Secondary school enrolment is available for only 138 of the 200 records, so it is not part of the main models.
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| [`data/raw/`](data/raw/) | WDI exports, source metadata and 2019 indicator files |
+| [`data/processed/`](data/processed/) | Derived research datasets |
+| [`src/`](src/) | Preparation, audit, analysis and figure scripts |
+| [`tests/`](tests/) | Regression tests |
+| [`results/`](results/) | Result tables and audit records |
+| [`figures/`](figures/) | Generated figures |
+| [`manuscript/`](manuscript/) | Manuscript drafts and provenance notes |
+| [`deliverables/`](deliverables/) | Consolidated Markdown, notebook and LaTeX files |
+| [`legacy/`](legacy/) | Superseded scripts and outputs |
 
 ## Provenance and limitations
 
-The PM2.5 WDI metadata cites Global Burden of Disease Study 2023 estimates published by IHME. See [`manuscript/data_provenance.md`](manuscript/data_provenance.md) and [`manuscript/indicator_metadata_audit_v2.md`](manuscript/indicator_metadata_audit_v2.md) for source definitions, update/vintage distinctions, coverage and citations. The exact local download date and historical WDI revision identifier are not available. Reproduction is therefore supported from retained local files, but the original remote download event is not.
+- The PM2.5 metadata cites Global Burden of Disease Study 2023 estimates published by IHME.
+- The original download date and WDI revision identifier are not available. The analysis can be reproduced from the files in this repository, but the original download cannot.
+- The scripts `src/download_*.py` use the network and can overwrite raw files. They are not part of the pipeline.
+- The audit reports in `manuscript/` are dated records and may not reflect later fixes.
 
-Historical audit context is documented in [`manuscript/project_audit_report.md`](manuscript/project_audit_report.md) and [`manuscript/final_project_verification_report.md`](manuscript/final_project_verification_report.md); both are dated reports and are not the current status after later fixes. The pre-audit SHA-256 manifest is [`results/pre_audit_sha256.csv`](results/pre_audit_sha256.csv).
+See [data provenance](manuscript/data_provenance.md) and the [indicator metadata audit](manuscript/indicator_metadata_audit_v2.md) for details.
 
-The scripts [`src/download_gdp.py`](src/download_gdp.py), [`src/download_additional_variables.py`](src/download_additional_variables.py) and [`src/download_indicator_metadata.py`](src/download_indicator_metadata.py) use the network and can overwrite local raw files; they are intentionally excluded from the reproducible local pipeline.
 ## Preprint
 
 Chitrala, S. S. K. (2026). *Ambient fine particulate matter and life expectancy across 200 countries and economies in 2019: a cross-sectional ecological study*. Zenodo. https://doi.org/10.5281/zenodo.25667094
